@@ -1,12 +1,8 @@
 const AuthService = require("./auth.service");
 
 exports.signup = async (req, res) => {
-  const { user, token } = await AuthService.signup(req.body);
-  res.status(201).json({
-    success: true,
-    token,
-    data: user,
-  });
+  const result = await AuthService.signup(req.body);
+  res.status(201).json({ success: true, data: result });
 };
 
 exports.login = async (req, res) => {
@@ -19,6 +15,23 @@ exports.login = async (req, res) => {
     token,
     data: user,
   });
+};
+
+exports.confirmEmail = async (req, res) => {
+  const { user, token } = await AuthService.confirmEmail(
+    req.body.email,
+    req.body.code,
+  );
+  res.status(200).json({
+    success: true,
+    token,
+    data: user,
+  });
+};
+
+exports.resendVerification = async (req, res) => {
+  const result = await AuthService.resendVerification(req.body.email);
+  res.status(200).json({ success: true, data: result });
 };
 
 exports.forgotPassword = async (req, res) => {

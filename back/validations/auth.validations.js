@@ -42,9 +42,29 @@ const resetPasswordSchema = yup.object().shape({
     .min(8, "Password must be at least 8 characters"),
 });
 
+const confirmEmailSchema = yup.object().shape({
+  email: yup
+    .string()
+    .required("Email is required")
+    .email("Please provide a valid email"),
+  code: yup
+    .string()
+    .required("Code is required")
+    .matches(/^\d{6}$/, "Code must be 6 digits"),
+});
+
+const resendVerificationSchema = yup.object().shape({
+  email: yup
+    .string()
+    .required("Email is required")
+    .email("Please provide a valid email"),
+});
+
 module.exports = {
   signupSchema,
   loginSchema,
   forgotPasswordSchema,
   resetPasswordSchema,
+  confirmEmailSchema,
+  resendVerificationSchema,
 };

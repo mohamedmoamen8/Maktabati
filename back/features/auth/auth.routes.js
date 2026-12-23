@@ -6,6 +6,8 @@ const {
   loginSchema,
   forgotPasswordSchema,
   resetPasswordSchema,
+  confirmEmailSchema,
+  resendVerificationSchema,
 } = require("../../validations/auth.validations");
 const validate = require("../../middleware/validator");
 
@@ -20,5 +22,13 @@ router
 router
   .route("/reset-password/:token")
   .post(validate(resetPasswordSchema), authCtrl.resetPassword);
+
+router
+  .route("/confirm-email")
+  .post(validate(confirmEmailSchema), authCtrl.confirmEmail);
+
+router
+  .route("/resend-verification")
+  .post(validate(resendVerificationSchema), authCtrl.resendVerification);
 
 module.exports = router;
