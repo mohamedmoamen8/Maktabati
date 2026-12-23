@@ -100,6 +100,9 @@ Once the frontend URL is known, set **`CLIENT_URL` on the backend (Render)** to 
 - [ ] Switch language (Arabic ↔ English)
 - [ ] Access the admin area (books, categories, authors, users)
 - [ ] Cover upload (Cloudinary)
+- [ ] Request a password reset email, open the link, and set a new password
+- [ ] Delete a book and confirm the confirmation dialog appears and the delete runs
+- [ ] Delete a category/author that is in use and confirm the "in use" message appears
 
 ---
 
