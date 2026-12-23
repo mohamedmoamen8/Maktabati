@@ -1,32 +1,34 @@
 const nodemailer = require("nodemailer");
+const template = require("./template.js");
 
-const isEmailConfigured = () => Boolean(process.env.SMTP_HOST);
+const transporter = nodemailer.createTransport({
+  host: process.env.MAIL_HOST || "smtp.gmail.com",
+  port: 587,
+  secure: false,
+  auth: {
+    user: process.env.USER_EMAIL,
+    pass: process.env.USER_PASS,
+  },
+});
 
-const createTransporter = () =>
-  nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: Number(process.env.SMTP_PORT || 587),
-    secure: (process.env.SMTP_PORT || "587") === "465",
-    auth: process.env.SMTP_USER
-      ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
-      : undefined,
-  });
-
-const sendEmail = async (to, subject, html) => {
-  if (!isEmailConfigured()) {
-    return false;
+const sendEmail = async (to, subject, name, code) => {
+  if (!process.env.USER_EMAIL || !process.env.USER_PASS) {
+    console.error("Email failed: USER_EMAIL/USER_PASS are not set.");
+    return null;
   }
-  const transporter = createTransporter();
-  const fromName = process.env.MAIL_FROM_NAME || "Maktabati";
-  const from = process.env.MAIL_FROM || process.env.SMTP_USER;
-  const info = await transporter.sendMail({
-    from: `"${fromName}" <${from}>`,
-    to,
-    subject,
-    html,
-  });
-  return Boolean(info.messageId);
+  try {
+    const info = await transporter.sendMail({
+      from: process.env.USER_EMAIL,
+      to,
+      subject,
+      html: template(code, name, subject),
+    });
+    console.log("Email sent:", info.messageId);
+    return info;
+  } catch (error) {
+    console.error("Email failed:", error.message);
+    throw error;
+  }
 };
 
 module.exports = sendEmail;
-module.exports.isEmailConfigured = isEmailConfigured;

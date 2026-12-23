@@ -5,7 +5,7 @@ const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
 const sendEmail = require("../../utils/sendEmail.js");
 
-const RESET_TOKEN_TTL_MINUTES = 60;
+const RESET_TOKEN_TTL_MINUTES = 10;
 
 class AuthService {
   static #allowedFields(obj, ...fields) {
@@ -77,19 +77,15 @@ class AuthService {
       "http://localhost:4200";
     const resetUrl = `${frontendUrl}/reset-password?token=${rawToken}`;
 
-    const html = `
-      <p>You requested a password reset.</p>
-      <p><a href="${resetUrl}">Click here</a> to set a new password.</p>
-      <p>This link expires in ${RESET_TOKEN_TTL_MINUTES} minutes.</p>
-      <p>If you did not request this, you can ignore this message.</p>
-    `;
-
-    const sent = await sendEmail(
-      user.email,
-      "Reset your Maktabati password",
-      html,
-    );
-    if (!sent) {
+    try {
+      await sendEmail(
+        user.email,
+        "Reset your Maktabati password",
+        user.name,
+        resetUrl,
+      );
+    } catch (error) {
+      console.error("Failed to send reset email:", error.message);
       console.log(`[dev] Password reset link for ${user.email}: ${resetUrl}`);
     }
 
