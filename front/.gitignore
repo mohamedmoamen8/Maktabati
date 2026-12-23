@@ -44,7 +44,7 @@ __screenshots__/
 Thumbs.db
 
 # Design assets source zip extraction (not used at runtime)
-.design-assets/
+
 design-assets.zip
 
 # Secrets and environment files

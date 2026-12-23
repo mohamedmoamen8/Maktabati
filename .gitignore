@@ -6,7 +6,6 @@ dist/
 !.env.example
 backups/
 design-assets.zip
-.design-assets/
 *.log
 Thumbs.db
 .vscode/
