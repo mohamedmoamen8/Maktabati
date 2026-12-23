@@ -56,6 +56,7 @@ Maktabati monorepo: `front/` (Angular 22) + `back/` (Node/Express/Mongoose).
 - CORS origin is read from `CLIENT_URL` and accepts a comma-separated list with exact match (no trailing slash).
 - Helmet is on; rate limiting is enabled on `/auth` routes and generally on `/api/v1`.
 - Password reset: `POST /api/v1/auth/forgot-password` with `{ "email" }` emails a reset link (requires `USER_EMAIL`/`USER_PASS` and `MAIL_HOST`); `POST /api/v1/auth/reset-password/:token` with `{ "password" }` sets the new password. The token expires after 10 minutes and is single-use.
+- Email verification: signup creates an unverified account and emails a 6-digit code (10 minutes, single-use); login is blocked until it is confirmed. The confirm page can resend the code via `POST /api/v1/auth/resend-verification`.
 
 ---
 
@@ -93,7 +94,8 @@ Once the frontend URL is known, set **`CLIENT_URL` on the backend (Render)** to 
 
 ## 5. Smoke-test checklist
 
-- [ ] Signup with a demo email (not a real inbox)
+- [ ] Sign up with a demo email (not a real inbox), enter the 6-digit code from the email, and land logged in
+- [ ] Resend the confirmation code from the confirm page if needed
 - [ ] Login with that demo user
 - [ ] Browse the catalog (books list)
 - [ ] Open a book and use the reader (page-turn sound, read-aloud, themes)
