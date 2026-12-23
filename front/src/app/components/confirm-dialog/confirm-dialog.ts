@@ -21,9 +21,10 @@ export class ConfirmDialog {
 
   constructor() {
     effect(() => {
+      const open = this.open();
       const dialog = this.dialogEl?.nativeElement;
       if (!dialog) return;
-      if (this.open()) {
+      if (open) {
         if (!dialog.open) dialog.showModal();
       } else {
         dialog.close();
