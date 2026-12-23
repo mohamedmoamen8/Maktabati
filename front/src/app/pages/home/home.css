@@ -198,6 +198,31 @@
   margin: 0;
 }
 
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+}
+
+.empty-illustration {
+  color: var(--accent);
+  opacity: 0.9;
+}
+
+.empty-state .state-message {
+  max-width: 30rem;
+}
+
+.empty-state .btn {
+  margin-top: 0.25rem;
+}
+
 @media (max-width: 640px) {
   .books-grid.ranked {
     grid-template-columns: repeat(3, minmax(0, 1fr));

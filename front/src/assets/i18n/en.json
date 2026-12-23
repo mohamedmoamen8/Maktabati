@@ -76,6 +76,7 @@
       "reportBannerText": "Your reading taste this month is closest to: {{author}}",
       "viewReport": "View report",
       "empty": "No books available.",
+      "browseCatalog": "Browse catalog",
       "error": "Could not load section. Please try again.",
       "retry": "Retry"
     },
