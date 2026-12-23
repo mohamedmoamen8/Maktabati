@@ -107,17 +107,16 @@ export class Signup {
     this.apiErrorText.set(null);
 
     const { name: nameValue, email: emailValue, password: passwordValue } = this.model();
-    try {
-      await this.authService.signup({
-        name: nameValue.trim(),
-        email: emailValue.trim(),
-        password: passwordValue,
-      });
-      sessionStorage.setItem('maktabati-pending-email', emailValue.trim());
-      await this.router.navigateByUrl(
-        `/confirm-email?email=${encodeURIComponent(emailValue.trim())}`,
-      );
-    } catch (error) {
+const email = emailValue.trim().toLowerCase();
+      try {
+        await this.authService.signup({
+          name: nameValue.trim(),
+          email,
+          password: passwordValue,
+        });
+        sessionStorage.setItem('maktabati-pending-email', email);
+        await this.router.navigateByUrl(`/confirm-email?email=${encodeURIComponent(email)}`);
+      } catch (error) {
       const httpError = error as HttpErrorResponse;
       if (httpError.status === 409) {
         this.apiErrorKey.set('auth.emailExists');

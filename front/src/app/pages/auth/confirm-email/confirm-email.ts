@@ -104,11 +104,10 @@ export class ConfirmEmail {
     this.apiErrorText.set(null);
     this.resendMessage.set(null);
 
+    const email = this.model().email.trim().toLowerCase();
+
     try {
-      await this.authService.confirmEmail(
-        this.model().email.trim(),
-        this.model().code.trim(),
-      );
+      await this.authService.confirmEmail(email, this.model().code.trim());
       sessionStorage.removeItem(PENDING_EMAIL_KEY);
       await this.router.navigateByUrl('/');
     } catch (error) {
@@ -133,7 +132,9 @@ export class ConfirmEmail {
     this.resendMessage.set(null);
 
     try {
-      await this.authService.resendVerification(this.model().email.trim());
+      await this.authService.resendVerification(
+        this.model().email.trim().toLowerCase(),
+      );
       this.resendMessage.set(
         this.translate.instant('pages.confirmEmail.resendSuccess'),
       );
