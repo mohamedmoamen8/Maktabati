@@ -66,4 +66,24 @@ export class AuthService {
     this.currentUser.set(response.data);
     return response.data;
   }
+
+  async forgotPassword(email: string): Promise<{ message: string }> {
+    const response = await firstValueFrom(
+      this.http.post<{ success: boolean; data: { message: string } }>(
+        authUrl('forgot-password'),
+        { email },
+      ),
+    );
+    return response.data;
+  }
+
+  async resetPassword(token: string, password: string): Promise<{ message: string }> {
+    const response = await firstValueFrom(
+      this.http.post<{ success: boolean; data: { message: string } }>(
+        `${environment.apiUrl}/auth/reset-password/${token}`,
+        { password },
+      ),
+    );
+    return response.data;
+  }
 }

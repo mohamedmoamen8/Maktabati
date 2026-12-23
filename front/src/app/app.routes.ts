@@ -42,6 +42,14 @@ export const routes: Routes = [
         canActivate: [guestGuard],
         loadComponent: () => import('./pages/auth/signup/signup').then((m) => m.Signup),
       },
+      {
+        path: 'forgot-password',
+        loadComponent: () => import('./pages/auth/forgot-password/forgot-password').then((m) => m.ForgotPassword),
+      },
+      {
+        path: 'reset-password',
+        loadComponent: () => import('./pages/auth/reset-password/reset-password').then((m) => m.ResetPassword),
+      },
     ],
   },
   {

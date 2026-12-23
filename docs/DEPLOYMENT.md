@@ -41,6 +41,13 @@ Maktabati monorepo: `front/` (Angular 22) + `back/` (Node/Express/Mongoose).
 | JWT_EXPIRES_IN | `7d` | No |
 | SALT_ROUNDS | `10` | No |
 | CLIENT_URL | The Vercel frontend URL, **exact match, no trailing slash**, comma-separated list if multiple (e.g. `https://app.vercel.app,https://custom.domain`) | No |
+| FRONTEND_URL | The frontend base URL used in the password-reset email link (no `/api/v1`). Defaults to the first `CLIENT_URL` entry if unset | No |
+| SMTP_HOST | SMTP server host for password-reset emails (e.g. `smtp.gmail.com`). Leave empty to skip real email (reset link is logged in the server console instead) | No |
+| SMTP_PORT | SMTP port, default `587` | No |
+| SMTP_USER | SMTP login username | **Yes** |
+| SMTP_PASS | SMTP login password | **Yes** |
+| MAIL_FROM | From address for emails, e.g. `no-reply@yourdomain.com` | No |
+| MAIL_FROM_NAME | Display name in the From header, default `Maktabati` | No |
 | CLOUDINARY_CLOUD_NAME | Cloudinary cloud name | **Yes** |
 | CLOUDINARY_API_KEY | Cloudinary API key | **Yes** |
 | CLOUDINARY_API_SECRET | Cloudinary API secret | **Yes** |
@@ -51,6 +58,7 @@ Maktabati monorepo: `front/` (Angular 22) + `back/` (Node/Express/Mongoose).
 - The server listens on `process.env.PORT` bound to `0.0.0.0`.
 - CORS origin is read from `CLIENT_URL` and accepts a comma-separated list with exact match (no trailing slash).
 - Helmet is on; rate limiting is enabled on `/auth` routes and generally on `/api/v1`.
+- Password reset: `POST /api/v1/auth/forgot-password` with `{ "email" }` emails a reset link (requires `SMTP_*`); `POST /api/v1/auth/reset-password/:token` with `{ "password" }` sets the new password. The token expires after 60 minutes and is single-use.
 
 ---
 

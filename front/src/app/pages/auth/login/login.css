@@ -25,3 +25,16 @@
   color: var(--primary);
   font-weight: 700;
 }
+
+.forgot-link {
+  display: block;
+  text-align: center;
+  color: var(--primary);
+  font-weight: 700;
+  margin-top: 0.75rem;
+  text-decoration: none;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}

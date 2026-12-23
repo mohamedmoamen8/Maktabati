@@ -28,7 +28,23 @@ const loginSchema = yup.object().shape({
     .min(8, "Password must be at least 8 characters"),
 });
 
+const forgotPasswordSchema = yup.object().shape({
+  email: yup
+    .string()
+    .required("Email is required")
+    .email("Please provide a valid email"),
+});
+
+const resetPasswordSchema = yup.object().shape({
+  password: yup
+    .string()
+    .required("Password is required")
+    .min(8, "Password must be at least 8 characters"),
+});
+
 module.exports = {
   signupSchema,
   loginSchema,
+  forgotPasswordSchema,
+  resetPasswordSchema,
 };
