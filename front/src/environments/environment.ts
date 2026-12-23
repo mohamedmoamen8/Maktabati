@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://api.example.com/api/v1',
+  apiUrl: 'https://maktabati-85f23.containers.snapdeploy.app',
 };
