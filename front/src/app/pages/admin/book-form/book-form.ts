@@ -446,4 +446,8 @@ export class BookForm {
     const bookId = this.id();
     if (bookId) this.router.navigate(['/read', bookId]);
   }
+
+  onCancel(): void {
+    void this.router.navigate(['/admin/books']);
+  }
 }

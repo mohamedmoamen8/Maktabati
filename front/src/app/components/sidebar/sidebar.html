@@ -6,11 +6,12 @@
   </div>
   <nav class="sidebar-nav">
     <ul>
-      @for (link of links; track link.path) {
+      @for (link of links; track link.id) {
         <li>
           <a
             class="sidebar-link"
             [routerLink]="link.path"
+            [queryParams]="link.queryParams ?? null"
             routerLinkActive="active"
             [attr.aria-label]="link.labelKey | translate"
           >

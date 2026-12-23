@@ -3,14 +3,22 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../services/auth-service';
 
-const adminLinks = [
-  { path: '/admin', labelKey: 'nav.dashboard', icon: '📊' },
-  { path: '/admin/books', labelKey: 'nav.books', icon: '📚' },
-  { path: '/admin/books/new', labelKey: 'nav.addBook', icon: '➕' },
-  { path: '/admin/books', labelKey: 'nav.importGutendex', icon: '🔍' },
-  { path: '/admin/categories', labelKey: 'nav.categories', icon: '🏷️' },
-  { path: '/admin/authors', labelKey: 'nav.authors', icon: '✍️' },
-  { path: '/admin/users', labelKey: 'nav.users', icon: '👥' },
+interface AdminLink {
+  id: string;
+  path: string;
+  labelKey: string;
+  icon: string;
+  queryParams?: Record<string, string>;
+}
+
+const adminLinks: AdminLink[] = [
+  { id: 'dashboard', path: '/admin', labelKey: 'nav.dashboard', icon: '📊' },
+  { id: 'books', path: '/admin/books', labelKey: 'nav.books', icon: '📚' },
+  { id: 'addBook', path: '/admin/books/new', labelKey: 'nav.addBook', icon: '➕' },
+  { id: 'importGutendex', path: '/admin/books', labelKey: 'nav.importGutendex', icon: '🔍', queryParams: { import: 'open' } },
+  { id: 'categories', path: '/admin/categories', labelKey: 'nav.categories', icon: '🏷️' },
+  { id: 'authors', path: '/admin/authors', labelKey: 'nav.authors', icon: '✍️' },
+  { id: 'users', path: '/admin/users', labelKey: 'nav.users', icon: '👥' },
 ];
 
 @Component({

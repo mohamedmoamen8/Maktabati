@@ -249,6 +249,8 @@
       "actionAddBook": "Add book",
       "actionImport": "Import from Gutenberg",
       "actionManageBooks": "Manage books",
+      "actionAuthors": "Manage authors",
+      "actionUsers": "Manage users",
       "findTitle": "Find a book",
       "loadError": "Could not load dashboard. Please try again.",
       "retry": "Retry",

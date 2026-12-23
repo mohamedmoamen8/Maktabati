@@ -259,6 +259,8 @@
       "actionAddBook": "إضافة كتاب",
       "actionImport": "استيراد من غوتنبرغ",
       "actionManageBooks": "إدارة الكتب",
+      "actionAuthors": "إدارة المؤلفين",
+      "actionUsers": "إدارة المستخدمين",
       "findTitle": "ابحث عن كتاب",
       "loadError": "تعذر تحميل لوحة التحكم. حاول مرة أخرى.",
       "retry": "إعادة المحاولة",
