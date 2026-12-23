@@ -77,6 +77,9 @@
       "viewReport": "View report",
       "empty": "No books available.",
       "browseCatalog": "Browse catalog",
+      "loginToContinue": "Log in to continue reading",
+      "logIn": "Log in",
+      "signUp": "Sign up",
       "error": "Could not load section. Please try again.",
       "retry": "Retry"
     },

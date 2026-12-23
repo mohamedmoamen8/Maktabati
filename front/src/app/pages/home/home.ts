@@ -168,6 +168,14 @@ export class Home {
     this.router.navigate(['/report']);
   }
 
+  goToLogin(): void {
+    void this.router.navigate(['/login']);
+  }
+
+  goToSignup(): void {
+    void this.router.navigate(['/signup']);
+  }
+
   continueReadingPercent(): number {
     const progress = this.continueProgress();
     if (!progress || progress.totalPages <= 0) return 0;

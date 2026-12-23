@@ -223,6 +223,24 @@
   margin-top: 0.25rem;
 }
 
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.btn-ghost-app {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--primary);
+}
+
+.btn-ghost-app:hover {
+  border-color: var(--primary);
+  background: var(--bg);
+}
+
 @media (max-width: 640px) {
   .books-grid.ranked {
     grid-template-columns: repeat(3, minmax(0, 1fr));
