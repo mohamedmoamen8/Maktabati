@@ -1,0 +1,38 @@
+
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "back": {
+      "root": "back/",
+      "framework": "express",
+      "entrypoint": "server.js"
+    },
+    "front": {
+      "root": "front/",
+      "framework": "angular",
+      "buildCommand": "npm run build:vercel",
+      "installCommand": "npm install",
+      "outputDirectory": "dist/maktabati-front/browser",
+      "rewrites": [
+        {
+          "source": "/(.*)",
+          "destination": "/index.html"
+        }
+      ]
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "back"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "front"
+      }
+    }
+  ]
+}
