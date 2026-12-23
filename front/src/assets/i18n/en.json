@@ -1,0 +1,463 @@
+{
+  "brand": {
+    "nameAr": "مكتبتي",
+    "nameEn": "MAKTABATI"
+  },
+  "nav": {
+    "home": "Home",
+    "categories": "Categories",
+    "myLibrary": "My Library",
+    "report": "My Monthly Report",
+    "search": "Search",
+    "searchPlaceholder": "Search books",
+    "profile": "Profile",
+    "switchLanguage": "Switch language",
+    "admin": "Admin",
+    "dashboard": "Dashboard",
+    "books": "Books",
+    "addBook": "Add Book",
+    "importGutendex": "Import from Gutenberg",
+    "backToSite": "Back to site"
+  },
+  "common": {
+    "close": "Close",
+    "loading": "Loading…",
+    "clear": "Clear",
+    "prev": "Previous",
+    "next": "Next",
+    "cancel": "Cancel",
+    "retry": "Retry"
+  },
+  "auth": {
+    "login": "Login",
+    "signup": "Sign up",
+    "logout": "Logout",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "loggingIn": "Logging in…",
+    "signingUp": "Creating account…",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "invalidCredentials": "Incorrect email or password",
+    "emailExists": "This email already exists",
+    "loggedOut": "You have been logged out",
+    "genericError": "Something went wrong. Please try again.",
+    "errors": {
+      "required": "This field is required",
+      "email": "Enter a valid email address",
+      "minlength": "Must be at least {{min}} characters",
+      "maxlength": "Must be at most {{max}} characters",
+      "passwordMismatch": "Passwords do not match"
+    }
+  },
+  "pages": {
+    "home": {
+      "title": "Home",
+      "description": "Continue reading and discover your next book.",
+      "continueReading": "Continue reading",
+      "mostRead": "Most read",
+      "recommendedForYou": "Recommended for you",
+      "recommendedSubtitle": "Close to your reading taste",
+      "mostViewed": "Most viewed",
+      "monthlyReport": "Your monthly report",
+      "reportBannerText": "Your reading taste this month is closest to: {{author}}",
+      "viewReport": "View report",
+      "empty": "No books available.",
+      "error": "Could not load section. Please try again.",
+      "retry": "Retry"
+    },
+    "catalog": {
+      "title": "Catalog",
+      "description": "Browse all books.",
+      "sortLabel": "Sort by",
+      "sort": {
+        "mostRead": "Most read",
+        "mostViewed": "Most viewed",
+        "newest": "Newest"
+      },
+      "allCategories": "All",
+      "more": "More",
+      "changeCategory": "Change category",
+      "chooseCategory": "Choose category",
+      "resultsCountOne": "1 book",
+      "resultsCountOther": "{{count}} books",
+      "resultsCount": "{{count}} books",
+      "emptyTitle": "No books found",
+      "emptyMessage": "Try a different search or category.",
+      "loadError": "Could not load books. Please try again.",
+      "retry": "Retry",
+      "loadMore": "Load more",
+      "addBook": "Add book"
+    },
+    "bookDetails": {
+      "title": "Book details",
+      "description": "Book details will appear here.",
+      "byAuthor": "by",
+      "categories": "Categories",
+      "description": "Description",
+      "language": "Language",
+      "totalPages": "Total pages",
+      "reads": "Reads",
+      "views": "Views",
+      "startReading": "Start reading",
+      "continueFromPage": "Continue from page {{page}}",
+      "readAgain": "Read again",
+      "finished": "Finished",
+      "notFoundTitle": "Book not found",
+      "notFoundMessage": "The book you're looking for doesn't exist or has been removed.",
+      "loadErrorTitle": "Couldn't load this book",
+      "loadErrorMessage": "Something went wrong while loading the book. Please try again or return to the catalog.",
+      "retry": "Retry",
+      "backToCatalog": "Back to catalog",
+      "editBook": "Edit book",
+      "deleteBook": "Delete book",
+      "addContent": "Add content",
+      "noContentYet": "No content yet",
+      "confirmDelete": {
+        "title": "Delete book",
+        "message": "Delete \"{{title}}\"? Its pages and readers' progress will also be removed.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      }
+    },
+    "reader": {
+      "title": "Reader",
+      "description": "The reading experience will appear here.",
+      "backToBook": "Back to book",
+      "fontSize": "Font size",
+      "increaseFont": "Increase font size",
+      "decreaseFont": "Decrease font size",
+      "theme": "Theme",
+      "theme": {
+        "white": "White",
+        "sepia": "Sepia",
+        "dark": "Dark"
+      },
+      "soundOn": "Sound on",
+      "soundOff": "Sound off",
+      "readAloud": "Read aloud",
+      "stopReading": "Stop reading",
+      "moreOptions": "More options",
+      "menu": "Menu",
+      "previousPage": "Previous page",
+      "nextPage": "Next page",
+      "pageOf": "Page {{current}} of {{total}}",
+      "saving": "Saving…",
+      "saved": "Bookmark saved",
+      "saveError": "Could not save, retrying…",
+      "retry": "Retry",
+      "loadError": "Could not load page. Please try again.",
+      "pageNotFound": "Page not found",
+      "backToCatalog": "Back to catalog",
+      "noVoice": "No voice available for this language",
+      "noContentTitle": "This book has no content",
+      "noContentMessage": "The book has no pages yet. Ask an admin to add content.",
+      "editBook": "Edit book to add content",
+      "editContent": "Edit content",
+      "addContent": "Add content"
+    },
+    "login": {
+      "title": "Login",
+      "description": "Login form is coming in Step 2."
+    },
+    "signup": {
+      "title": "Sign up",
+      "description": "Sign up form is coming in Step 2."
+    },
+    "myLibrary": {
+      "title": "My Library",
+      "description": "Your books will appear here.",
+      "tabs": {
+        "inProgress": "In progress",
+        "finished": "Finished",
+        "history": "History"
+      },
+      "inProgress": {
+        "title": "In progress",
+        "empty": "No books in progress.",
+        "continueFromPage": "Continue from page {{page}}",
+        "progress": "{{lastPage}} / {{totalPages}} pages"
+      },
+      "finished": {
+        "title": "Finished",
+        "empty": "No finished books yet.",
+        "readAgain": "Read again"
+      },
+      "history": {
+        "title": "Reading history",
+        "empty": "No reading history yet.",
+        "pagesReadOne": "{{pages}} page",
+        "pagesReadOther": "{{pages}} pages",
+        "minutesReadOne": "{{minutes}} min",
+        "minutesReadOther": "{{minutes}} mins",
+        "pagesRead": "{{pages}} pages",
+        "minutesRead": "{{minutes}} min"
+      },
+      "loadMore": "Load more",
+      "loadError": "Could not load library. Please try again.",
+      "retry": "Retry"
+    },
+    "report": {
+      "title": "My Monthly Report",
+      "description": "Your monthly reading report will appear here.",
+      "monthSelector": "Month",
+      "matchedAuthor": "Your reading taste this month is closest to:",
+      "readerTitle": "Reader title",
+      "stats": {
+        "pagesRead": "Pages read",
+        "minutesRead": "Minutes read",
+        "booksStarted": "Books started",
+        "booksFinished": "Books finished"
+      },
+      "topCategories": "Top categories",
+      "recommendedBooks": "Recommended for you",
+      "inProgress": "Report is still being built. Keep reading to unlock it.",
+      "unlock": "Read more this month to unlock your report.",
+      "empty": "No reading data for this month.",
+      "error": "Could not load report. Please try again.",
+      "retry": "Retry"
+    },
+    "admin": {
+      "title": "Admin Dashboard",
+      "subtitle": "Overview of your library",
+      "books": "Books",
+      "users": "Users",
+      "pages": "Pages",
+      "totalViews": "Total Views",
+      "totalReads": "Total Reads",
+      "mostRead": "Most Read Books",
+      "reads": "{{count}} reads",
+      "noMostRead": "No most-read books yet",
+      "quickActions": "Quick Actions",
+      "actionAddBook": "Add book",
+      "actionImport": "Import from Gutenberg",
+      "actionManageBooks": "Manage books",
+      "findTitle": "Find a book",
+      "loadError": "Could not load dashboard. Please try again.",
+      "retry": "Retry",
+      "accessDenied": "You are not authorized to access the admin area."
+    },
+    "manageBooks": {
+      "title": "Manage Books",
+      "addBook": "Add book",
+      "search": "Search",
+      "searchPlaceholder": "Search books",
+      "filterLanguage": "Language",
+      "languageAll": "All languages",
+      "filterCategory": "Category",
+      "categoryAll": "All categories",
+      "filterNoContent": "Only books without content",
+      "sortLabel": "Sort by",
+      "sort": {
+        "newest": "Newest",
+        "mostRead": "Most read",
+        "mostViewed": "Most viewed"
+      },
+      "col": {
+        "cover": "Cover",
+        "title": "Title",
+        "author": "Author",
+        "language": "Language",
+        "pages": "Pages",
+        "reads": "Reads",
+        "views": "Views",
+        "actions": "Actions"
+      },
+      "edit": "Edit",
+      "delete": "Delete",
+      "loadError": "Could not load books. Please try again.",
+      "retry": "Retry",
+      "emptyTitle": "No books found",
+      "emptyMessage": "Add your first book to get started.",
+      "pagination": {
+        "info": "Page {{page}} of {{total}}"
+      },
+      "confirmDelete": {
+        "title": "Delete book",
+        "message": "Delete \"{{title}}\"? Its pages and readers' progress will also be removed.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      },
+      "deleted": "Deleted \"{{title}}\".",
+      "deleteError": "Could not delete the book. Please try again.",
+      "noContent": "No content"
+    },
+    "importGutendex": {
+      "button": "Import from Gutenberg",
+      "title": "Import from Gutenberg",
+      "searchPlaceholder": "Search books (2+ chars)",
+      "noResults": "No results found.",
+      "searchError": "Search failed. Please try again.",
+      "importError": "Import failed. Please try again.",
+      "alreadyImported": "This book is already imported.",
+      "imported": "Imported \"{{title}}\".",
+      "importing": "Importing…",
+      "import": "Import",
+      "col": {
+        "cover": "Cover",
+        "title": "Title",
+        "author": "Author",
+        "language": "Language",
+        "actions": "Actions"
+      }
+    },
+    "bookForm": {
+      "editTitle": "Edit book",
+      "createTitle": "Add new book",
+      "tab": {
+        "info": "Book info",
+        "content": "Content"
+      },
+      "fields": {
+        "title": "Title",
+        "author": "Author",
+        "categories": "Categories",
+        "language": "Language",
+        "themeColor": "Theme color",
+        "subjects": "Subjects (comma separated)",
+        "description": "Description",
+        "cover": "Cover image"
+      },
+      "subjectsPlaceholder": "e.g. fiction, history",
+      "descriptionPlaceholder": "Book description...",
+      "author": {
+        "choose": "Choose an existing author",
+        "orNew": "Or type a new author name",
+        "newPlaceholder": "New author name"
+      },
+      "language": {
+        "ar": "Arabic",
+        "en": "English"
+      },
+      "coverHint": "JPG, PNG or WEBP, max 2 MB",
+      "saving": "Saving…",
+      "update": "Update book",
+      "create": "Create book",
+      "created": "Book created.",
+      "saved": "Book saved.",
+      "errors": {
+        "themeColor": "Enter a valid hex color (e.g. #7a4b2a)",
+        "coverType": "Only JPG, PNG and WEBP images are allowed",
+        "coverSize": "Cover must be at most 2 MB",
+        "authorRequired": "Select an existing author or type a new name",
+        "duplicateSlug": "A book with this title already exists",
+        "authorsLoadError": "Could not load authors. Please try again.",
+        "categoriesLoadError": "Could not load categories. Please try again."
+      }
+    },
+    "bookContent": {
+      "mode": "Content source",
+      "uploadFile": "Upload .txt file",
+      "pasteText": "Paste text",
+      "selectFile": "Select text file",
+      "pasteLabel": "Paste book text",
+      "pastePlaceholder": "Paste the full book text here...",
+      "fileHint": "Plain text (.txt), max 5 MB",
+      "replaceContent": "Replace content",
+      "replacing": "Replacing…",
+      "noContent": "Select a file or paste text first",
+      "uploadFailed": "Upload failed. Please try again.",
+      "replaced": "Content replaced. {{pages}} pages.",
+      "totalPages": "Total pages",
+      "pages": "pages",
+      "openReader": "Open in reader",
+      "replaceConfirm": {
+        "title": "Replace content",
+        "message": "This will replace all pages and may move readers' bookmarks. Continue?",
+        "confirm": "Replace",
+        "cancel": "Cancel"
+      },
+      "errors": {
+        "notTxt": "Only .txt files are allowed",
+        "sizeExceeded": "File must be at most 5 MB",
+        "noContent": "No content provided",
+        "uploadFailed": "Upload failed"
+      }
+    },
+    "categories": {
+      "title": "Categories",
+      "col": {
+        "name": "Name",
+        "actions": "Actions"
+      },
+      "edit": "Edit",
+      "delete": "Delete",
+      "add": "Add",
+      "addPlaceholder": "Category name",
+      "empty": "No categories yet.",
+      "loadError": "Could not load categories. Please try again.",
+      "added": "Added category \"{{name}}\".",
+      "updated": "Updated category \"{{name}}\".",
+      "deleted": "Deleted category \"{{name}}\".",
+      "confirmDelete": {
+        "title": "Delete category",
+        "message": "Delete \"{{name}}\"? Books using this category will be unaffected.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      },
+      "addError": "Could not add category.",
+      "updateError": "Could not update category.",
+      "deleteError": "Could not delete category."
+    },
+    "authors": {
+      "title": "Authors",
+      "col": {
+        "name": "Name",
+        "actions": "Actions"
+      },
+      "edit": "Edit",
+      "delete": "Delete",
+      "add": "Add",
+      "addPlaceholder": "Author name",
+      "empty": "No authors yet.",
+      "loadError": "Could not load authors. Please try again.",
+      "added": "Added author \"{{name}}\".",
+      "updated": "Updated author \"{{name}}\".",
+      "deleted": "Deleted author \"{{name}}\".",
+      "confirmDelete": {
+        "title": "Delete author",
+        "message": "Delete \"{{name}}\"? Books by this author will be unaffected.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      },
+      "addError": "Could not add author.",
+      "updateError": "Could not update author.",
+      "deleteError": "Could not delete author."
+    },
+    "users": {
+      "title": "Users",
+      "col": {
+        "name": "Name",
+        "email": "Email",
+        "role": "Role",
+        "actions": "Actions"
+      },
+      "role": {
+        "user": "User",
+        "admin": "Admin"
+      },
+      "empty": "No users yet.",
+      "loadError": "Could not load users. Please try again.",
+      "roleChanged": "Role changed to {{role}}.",
+      "roleError": "Could not change role.",
+      "changeRole": "Change role",
+      "own": "You",
+      "promoteConfirm": {
+        "title": "Promote to admin",
+        "message": "Promote \"{{name}}\" to administrator?",
+        "confirm": "Promote",
+        "cancel": "Cancel"
+      },
+      "pagination": {
+        "info": "Page {{page}} of {{total}}"
+      }
+    },
+    "error": {
+      "title": "Page not found",
+      "message": "The page you're looking for doesn't exist or has been moved.",
+      "home": "Back to home"
+    }
+  }
+}

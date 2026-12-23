@@ -1,0 +1,472 @@
+{
+  "brand": {
+    "nameAr": "مكتبتي",
+    "nameEn": "MAKTABATI"
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "categories": "التصنيفات",
+    "myLibrary": "مكتبتي",
+    "report": "تقريري الشهري",
+    "search": "بحث",
+    "searchPlaceholder": "ابحث في الكتب",
+    "profile": "الملف الشخصي",
+    "switchLanguage": "تغيير اللغة",
+    "admin": "الإدارة",
+    "dashboard": "لوحة التحكم",
+    "books": "الكتب",
+    "addBook": "إضافة كتاب",
+    "importGutendex": "استيراد من غوتنبرغ",
+    "backToSite": "العودة للموقع"
+  },
+  "common": {
+    "close": "إغلاق",
+    "loading": "جارٍ التحميل…",
+    "clear": "مسح",
+    "prev": "السابق",
+    "next": "التالي",
+    "cancel": "إلغاء",
+    "retry": "إعادة المحاولة"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "signup": "إنشاء حساب",
+    "logout": "تسجيل الخروج",
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "loggingIn": "جارٍ تسجيل الدخول…",
+    "signingUp": "جارٍ إنشاء الحساب…",
+    "noAccount": "ليس لديك حساب؟",
+    "haveAccount": "لديك حساب بالفعل؟",
+    "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+    "emailExists": "هذا البريد الإلكتروني مسجل بالفعل",
+    "loggedOut": "تم تسجيل خروجك",
+    "genericError": "حدث خطأ ما. حاول مرة أخرى.",
+    "errors": {
+      "required": "هذا الحقل مطلوب",
+      "email": "أدخل بريداً إلكترونياً صحيحاً",
+      "minlength": "يجب أن يكون على الأقل {{min}} أحرف",
+      "maxlength": "يجب أن يكون على الأكثر {{max}} أحرف",
+      "passwordMismatch": "كلمتا المرور غير متطابقتين"
+    }
+  },
+  "pages": {
+    "home": {
+      "title": "الرئيسية",
+      "description": "تابع القراءة واكتشف كتابك التالي.",
+      "continueReading": "تابع القراءة",
+      "mostRead": "الأكثر قراءة",
+      "recommendedForYou": "مقترحة لك",
+      "recommendedSubtitle": "قريبة من ذوقك القرائي",
+      "mostViewed": "الأكثر مشاهدة",
+      "monthlyReport": "تقريري الشهري",
+      "reportBannerText": "ذوقك القرائي هذا الشهر أقرب إلى: {{author}}",
+      "viewReport": "عرض التقرير",
+      "empty": "لا توجد كتب متاحة.",
+      "error": "تعذر تحميل القسم. حاول مرة أخرى.",
+      "retry": "إعادة المحاولة"
+    },
+    "catalog": {
+      "title": "التصنيفات",
+      "description": "تصفح جميع الكتب.",
+      "sortLabel": "ترتيب حسب",
+      "sort": {
+        "mostRead": "الأكثر قراءة",
+        "mostViewed": "الأكثر مشاهدة",
+        "newest": "الأحدث"
+      },
+      "allCategories": "الكل",
+      "more": "المزيد",
+      "changeCategory": "تغيير التصنيف",
+      "chooseCategory": "اختر تصنيفاً",
+      "resultsCountZero": "لا توجد كتب",
+      "resultsCountOne": "كتاب واحد",
+      "resultsCountTwo": "كتابان",
+      "resultsCountFew": "{{count}} كتب",
+      "resultsCountMany": "{{count}} كتاب",
+      "resultsCountOther": "{{count}} كتاب",
+      "resultsCount": "{{count}} كتاب",
+      "emptyTitle": "لا توجد نتائج",
+      "emptyMessage": "جرّب بحثاً أو تصنيفاً مختلفاً.",
+      "loadError": "تعذّر تحميل الكتب. حاول مرة أخرى.",
+      "retry": "إعادة المحاولة",
+      "loadMore": "تحميل المزيد",
+      "addBook": "إضافة كتاب"
+    },
+    "bookDetails": {
+      "title": "تفاصيل الكتاب",
+      "description": "ستظهر تفاصيل الكتاب هنا.",
+      "byAuthor": "بقلم",
+      "categories": "التصنيفات",
+      "description": "الوصف",
+      "language": "اللغة",
+      "totalPages": "عدد الصفحات",
+      "reads": "القراءات",
+      "views": "المشاهدات",
+      "startReading": "بدء القراءة",
+      "continueFromPage": "المتابعة من الصفحة {{page}}",
+      "readAgain": "قراءة مرة أخرى",
+      "finished": "مكتمل",
+      "notFoundTitle": "الكتاب غير موجود",
+      "notFoundMessage": "الكتاب الذي تبحث عنه غير موجود أو تم حذفه.",
+      "loadErrorTitle": "تعذر تحميل هذا الكتاب",
+      "loadErrorMessage": "حدث خطأ أثناء تحميل الكتاب. حاول مرة أخرى أو العودة إلى الكتالوج.",
+      "retry": "إعادة المحاولة",
+      "backToCatalog": "العودة للتصنيفات",
+      "editBook": "تعديل الكتاب",
+      "deleteBook": "حذف الكتاب",
+      "addContent": "إضافة محتوى",
+      "noContentYet": "لا يوجد محتوى بعد",
+      "confirmDelete": {
+        "title": "حذف الكتاب",
+        "message": "حذف \"{{title}}\"? سيتم حذف صفحاته وتقدم القراء أيضًا.",
+        "confirm": "حذف",
+        "cancel": "إلغاء"
+      }
+    },
+    "reader": {
+      "title": "القارئ",
+      "description": "ستظهر تجربة القراءة هنا.",
+      "backToBook": "العودة للكتاب",
+      "fontSize": "حجم الخط",
+      "increaseFont": "تكبير الخط",
+      "decreaseFont": "تصغير الخط",
+      "theme": "السمة",
+      "theme": {
+        "white": "أبيض",
+        "sepia": "سيبيا",
+        "dark": "داكن"
+      },
+      "soundOn": "الصوت مفعل",
+      "soundOff": "الصوت معطل",
+      "readAloud": "قراءة بصوت عالٍ",
+      "stopReading": "إيقاف القراءة",
+      "moreOptions": "خيارات إضافية",
+      "menu": "القائمة",
+      "previousPage": "الصفحة السابقة",
+      "nextPage": "الصفحة التالية",
+      "pageOf": "صفحة {{current}} من {{total}}",
+      "saving": "جارٍ الحفظ…",
+      "saved": "تم حفظ الإشارة",
+      "saveError": "تعذر الحفظ، جارٍ إعادة المحاولة…",
+      "retry": "إعادة المحاولة",
+      "loadError": "تعذر تحميل الصفحة. حاول مرة أخرى.",
+      "pageNotFound": "الصفحة غير موجودة",
+      "backToCatalog": "العودة للتصنيفات",
+      "noVoice": "لا يوجد صوت متاح لهذه اللغة",
+      "noContentTitle": "هذا الكتاب لا يحتوي على محتوى",
+      "noContentMessage": "هذا الكتاب لا يحتوي على صفحات بعد. اطلب من المسؤول إضافة محتوى.",
+      "editBook": "تعديل الكتاب لإضافة المحتوى",
+      "editContent": "تعديل المحتوى",
+      "addContent": "إضافة محتوى"
+    },
+    "login": {
+      "title": "تسجيل الدخول",
+      "description": "سيظهر نموذج تسجيل الدخول في الخطوة 2."
+    },
+    "signup": {
+      "title": "إنشاء حساب",
+      "description": "سيظهر نموذج إنشاء الحساب في الخطوة 2."
+    },
+    "myLibrary": {
+      "title": "مكتبتي",
+      "description": "ستظهر كتبك هنا.",
+      "tabs": {
+        "inProgress": "قيد القراءة",
+        "finished": "مكتمل",
+        "history": "تاريخ القراءة"
+      },
+      "inProgress": {
+        "title": "قيد القراءة",
+        "empty": "لا توجد كتب قيد القراءة.",
+        "continueFromPage": "المتابعة من الصفحة {{page}}",
+        "progress": "{{lastPage}} / {{totalPages}} صفحة"
+      },
+      "finished": {
+        "title": "مكتمل",
+        "empty": "لا توجد كتب مكتملة بعد.",
+        "readAgain": "اقرأ مرة أخرى"
+      },
+      "history": {
+        "title": "تاريخ القراءة",
+        "empty": "لا يوجد تاريخ قراءة بعد.",
+        "pagesReadOne": "صفحة واحدة",
+        "pagesReadTwo": "صفحتين",
+        "pagesReadFew": "{{pages}} صفحات",
+        "pagesReadMany": "{{pages}} صفحة",
+        "pagesReadOther": "{{pages}} صفحة",
+        "pagesRead": "{{pages}} صفحة",
+        "minutesReadOne": "دقيقة واحدة",
+        "minutesReadTwo": "دقيقتان",
+        "minutesReadFew": "{{minutes}} دقائق",
+        "minutesReadMany": "{{minutes}} دقيقة",
+        "minutesReadOther": "{{minutes}} دقيقة",
+        "minutesRead": "{{minutes}} دقيقة"
+      },
+      "loadMore": "تحميل المزيد",
+      "loadError": "تعذر تحميل المكتبة. حاول مرة أخرى.",
+      "retry": "إعادة المحاولة"
+    },
+    "report": {
+      "title": "تقريري الشهري",
+      "description": "سيظهر تقرير القراءة الشهري هنا.",
+      "monthSelector": "الشهر",
+      "matchedAuthor": "ذوقك القرائي هذا الشهر أقرب إلى:",
+      "readerTitle": "لقب القارئ",
+      "stats": {
+        "pagesRead": "الصفحات المقروءة",
+        "minutesRead": "الدقائق المقروءة",
+        "booksStarted": "الكتب التي بدأت بها",
+        "booksFinished": "الكتب التي أنهيتها"
+      },
+      "topCategories": "أفضل التصنيفات",
+      "recommendedBooks": "مقترحة لك",
+      "inProgress": "لا يزال التقرير قيد الإعداد. استمر في القراءة لفتحه.",
+      "unlock": "اقرأ أكثر هذا الشهر لفتح تقريرك.",
+      "empty": "لا توجد بيانات قراءة لهذا الشهر.",
+      "error": "تعذر تحميل التقرير. حاول مرة أخرى.",
+      "retry": "إعادة المحاولة"
+    },
+    "admin": {
+      "title": "لوحة الإدارة",
+      "subtitle": "نظرة عامة على مكتبتك",
+      "books": "الكتب",
+      "users": "المستخدمون",
+      "pages": "الصفحات",
+      "totalViews": "إجمالي المشاهدات",
+      "totalReads": "إجمالي القراءات",
+      "mostRead": "الأكثر قراءة",
+      "reads": "{{count}} قراءة",
+      "noMostRead": "لا توجد كتب الأكثر قراءة بعد",
+      "quickActions": "الإجراءات السريعة",
+      "actionAddBook": "إضافة كتاب",
+      "actionImport": "استيراد من غوتنبرغ",
+      "actionManageBooks": "إدارة الكتب",
+      "findTitle": "ابحث عن كتاب",
+      "loadError": "تعذر تحميل لوحة التحكم. حاول مرة أخرى.",
+      "retry": "إعادة المحاولة",
+      "accessDenied": "غير مصرح لك بالدخول إلى منطقة المسؤولين."
+    },
+    "manageBooks": {
+      "title": "إدارة الكتب",
+      "addBook": "إضافة كتاب",
+      "search": "بحث",
+      "searchPlaceholder": "ابحث في الكتب",
+      "filterLanguage": "اللغة",
+      "languageAll": "كل اللغات",
+      "filterCategory": "التصنيف",
+      "categoryAll": "كل التصنيفات",
+      "filterNoContent": "الكتب بدون محتوى فقط",
+      "sortLabel": "ترتيب حسب",
+      "sort": {
+        "newest": "الأحدث",
+        "mostRead": "الأكثر قراءة",
+        "mostViewed": "الأكثر مشاهدة"
+      },
+      "col": {
+        "cover": "الغلاف",
+        "title": "العنوان",
+        "author": "المؤلف",
+        "language": "اللغة",
+        "pages": "الصفحات",
+        "reads": "القراءات",
+        "views": "المشاهدات",
+        "actions": "الإجراءات"
+      },
+      "edit": "تعديل",
+      "delete": "حذف",
+      "loadError": "تعذر تحميل الكتب. حاول مرة أخرى.",
+      "retry": "إعادة المحاولة",
+      "emptyTitle": "لا توجد كتب",
+      "emptyMessage": "أضف كتابك الأول للبدء.",
+      "pagination": {
+        "info": "الصفحة {{page}} من {{total}}"
+      },
+      "confirmDelete": {
+        "title": "حذف الكتاب",
+        "message": "هل تريد حذف \"{{title}}\"? سيتم حذف صفحات الكتاب وتقدم القراء أيضًا.",
+        "confirm": "حذف",
+        "cancel": "إلغاء"
+      },
+      "deleted": "تم حذف \"{{title}}\".",
+      "deleteError": "تعذر حذف الكتاب. حاول مرة أخرى.",
+      "noContent": "لا محتوى"
+    },
+    "importGutendex": {
+      "button": "استيراد من غوتنبرغ",
+      "title": "استيراد من غوتنبرغ",
+      "searchPlaceholder": "البحث عن كتب (حرفان فأكثر)",
+      "noResults": "لا توجد نتائج.",
+      "searchError": "فشل البحث. حاول مرة أخرى.",
+      "importError": "فشل الاستيراد. حاول مرة أخرى.",
+      "alreadyImported": "هذا الكتاب مستورد بالفعل.",
+      "imported": "تم استيراد \"{{title}}\".",
+      "importing": "جارٍ الاستيراد…",
+      "import": "استيراد",
+      "col": {
+        "cover": "الغلاف",
+        "title": "العنوان",
+        "author": "المؤلف",
+        "language": "اللغة",
+        "actions": "الإجراءات"
+      }
+    },
+    "bookForm": {
+      "editTitle": "تعديل الكتاب",
+      "createTitle": "إضافة كتاب جديد",
+      "tab": {
+        "info": "معلومات الكتاب",
+        "content": "المحتوى"
+      },
+      "fields": {
+        "title": "العنوان",
+        "author": "المؤلف",
+        "categories": "التصنيفات",
+        "language": "اللغة",
+        "themeColor": "لون السمة",
+        "subjects": "المواضيع (مفصولة بفواصل)",
+        "description": "الوصف"
+      },
+      "subjectsPlaceholder": "مثال: أدب، تاريخ",
+      "descriptionPlaceholder": "وصف الكتاب...",
+      "author": {
+        "choose": "اختر مؤلفاً موجوداً",
+        "orNew": "أو اكتب اسم مؤلف جديد",
+        "newPlaceholder": "اسم المؤلف الجديد"
+      },
+      "language": {
+        "ar": "العربية",
+        "en": "الإنجليزية"
+      },
+      "coverHint": "JPG أو PNG أو WEBP، الحد الأقصى 2 ميجابايت",
+      "saving": "جارٍ الحفظ…",
+      "update": "تعديل الكتاب",
+      "create": "إنشاء الكتاب",
+      "created": "تم إنشاء الكتاب.",
+      "saved": "تم حفظ الكتاب.",
+      "errors": {
+        "themeColor": "أدخل لوناً سداسياً صالحاً (مثل #7a4b2a)",
+        "coverType": "الصور المسموح بها فقط: JPG, PNG, WEBP",
+        "coverSize": "يجب أن لا يزيد حجم الغلاف عن 2 ميجابايت",
+        "authorRequired": "اختر مؤلفاً موجوداً أو اكتب اسمًا جديداً",
+        "duplicateSlug": "يوجد كتاب بهذا العنوان بالفعل",
+        "authorsLoadError": "تعذر تحميل المؤلفين. حاول مرة أخرى.",
+        "categoriesLoadError": "تعذر تحميل التصنيفات. حاول مرة أخرى."
+      }
+    },
+    "bookContent": {
+      "mode": "مصدر المحتوى",
+      "uploadFile": "رفع ملف نصي",
+      "pasteText": "لصق النص",
+      "selectFile": "اختيار ملف نصي",
+      "pasteLabel": "لصق نص الكتاب",
+      "pastePlaceholder": "الصق النص الكامل للكتاب هنا...",
+      "fileHint": "نص عادي (.txt)، الحد الأقصى 5 ميجابايت",
+      "replaceContent": "استبدال المحتوى",
+      "replacing": "جارٍ الاستبدال…",
+      "noContent": "اختر ملفًا أو الصق نصًا أولاً",
+      "uploadFailed": "فشل الرفع. حاول مرة أخرى.",
+      "replaced": "تم استبدال المحتوى. {{pages}} صفحة.",
+      "totalPages": "إجمالي الصفحات",
+      "pages": "صفحة",
+      "openReader": "فتح في القارئ",
+      "replaceConfirm": {
+        "title": "استبدال المحتوى",
+        "message": "سيؤدي هذا إلى استبدال جميع الصفحات وقد ينتقل إشارات القراء. متابعة؟",
+        "confirm": "استبدال",
+        "cancel": "إلغاء"
+      },
+      "errors": {
+        "notTxt": "ملفات .txt فقط مسموح بها",
+        "sizeExceeded": "يجب ألا يزيد حجم الملف عن 5 ميجابايت",
+        "noContent": "لم يتم توفير أي محتوى",
+        "uploadFailed": "فشل الرفع"
+      }
+    },
+    "categories": {
+      "title": "التصنيفات",
+      "col": {
+        "name": "الاسم",
+        "actions": "الإجراءات"
+      },
+      "edit": "تعديل",
+      "delete": "حذف",
+      "add": "إضافة",
+      "addPlaceholder": "اسم التصنيف",
+      "empty": "لا توجد تصنيفات بعد.",
+      "loadError": "تعذر تحميل التصنيفات. حاول مرة أخرى.",
+      "added": "تم إضافة التصنيف \"{{name}}\".",
+      "updated": "تم تحديث التصنيف \"{{name}}\".",
+      "deleted": "تم حذف التصنيف \"{{name}}\".",
+      "confirmDelete": {
+        "title": "حذف التصنيف",
+        "message": "حذف \"{{name}}\"? الكتب التي تستخدم هذا التصنيف لن تتأثر.",
+        "confirm": "حذف",
+        "cancel": "إلغاء"
+      },
+      "addError": "تعذر إضافة التصنيف.",
+      "updateError": "تعذر تحديث التصنيف.",
+      "deleteError": "تعذر حذف التصنيف."
+    },
+    "authors": {
+      "title": "المؤلفون",
+      "col": {
+        "name": "الاسم",
+        "actions": "الإجراءات"
+      },
+      "edit": "تعديل",
+      "delete": "حذف",
+      "add": "إضافة",
+      "addPlaceholder": "اسم المؤلف",
+      "empty": "لا توجد مؤلفات بعد.",
+      "loadError": "تعذر تحميل المؤلفين. حاول مرة أخرى.",
+      "added": "تم إضافة المؤلف \"{{name}}\".",
+      "updated": "تم تحديث المؤلف \"{{name}}\".",
+      "deleted": "تم حذف المؤلف \"{{name}}\".",
+      "confirmDelete": {
+        "title": "حذف المؤلف",
+        "message": "حذف \"{{name}}\"? الكتب التي ألفها هذا المؤلف لن تتأثر.",
+        "confirm": "حذف",
+        "cancel": "إلغاء"
+      },
+      "addError": "تعذر إضافة المؤلف.",
+      "updateError": "تعذر تحديث المؤلف.",
+      "deleteError": "تعذر حذف المؤلف."
+    },
+    "users": {
+      "title": "المستخدمون",
+      "col": {
+        "name": "الاسم",
+        "email": "البريد الإلكتروني",
+        "role": "الدور",
+        "actions": "الإجراءات"
+      },
+      "role": {
+        "user": "مستخدم",
+        "admin": "مدير"
+      },
+      "empty": "لا توجد مستخدمين بعد.",
+      "loadError": "تعذر تحميل المستخدمين. حاول مرة أخرى.",
+      "roleChanged": "تم تغيير الدور إلى {{role}}.",
+      "roleError": "تعذر تغيير الدور.",
+      "changeRole": "تغيير الدور",
+      "own": "أنت",
+      "promoteConfirm": {
+        "title": "ترقية إلى مدير",
+        "message": "ترقية \"{{name}}\" إلى مسؤول نظام؟",
+        "confirm": "ترقية",
+        "cancel": "إلغاء"
+      },
+      "pagination": {
+        "info": "الصفحة {{page}} من {{total}}"
+      }
+    },
+    "error": {
+      "title": "الصفحة غير موجودة",
+      "message": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.",
+      "home": "العودة إلى الرئيسية"
+    }
+  }
+}

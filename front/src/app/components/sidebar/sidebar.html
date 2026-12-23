@@ -1,0 +1,40 @@
+<aside class="admin-sidebar">
+  <div class="sidebar-brand">
+    <a routerLink="/admin" class="brand-link">
+      <span class="brand-text">{{ 'brand.nameEn' | translate }}</span>
+    </a>
+  </div>
+  <nav class="sidebar-nav">
+    <ul>
+      @for (link of links; track link.path) {
+        <li>
+          <a
+            class="sidebar-link"
+            [routerLink]="link.path"
+            routerLinkActive="active"
+            [attr.aria-label]="link.labelKey | translate"
+          >
+            <span class="link-icon">{{ link.icon }}</span>
+            <span class="link-text">{{ link.labelKey | translate }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+  <div class="sidebar-footer">
+    <a
+      class="sidebar-link"
+      routerLink="/"
+    >
+      <span class="link-icon">🏠</span>
+      <span class="link-text">{{ 'nav.backToSite' | translate }}</span>
+    </a>
+    <button
+      class="sidebar-link logout-btn"
+      (click)="authService.logout()"
+    >
+      <span class="link-icon">🚪</span>
+      <span class="link-text">{{ 'auth.logout' | translate }}</span>
+    </button>
+  </div>
+</aside>

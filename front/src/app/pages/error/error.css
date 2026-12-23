@@ -1,0 +1,29 @@
+.error-page {
+  padding: 3rem 1rem;
+}
+
+.state-block {
+  margin-top: 1.25rem;
+  padding: 2rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.state-title {
+  margin-bottom: 0.5rem;
+}
+
+.state-message {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.retry-btn {
+  min-width: 9rem;
+  margin-top: 1rem;
+  padding-inline: 1.5rem;
+  display: inline-block;
+  text-decoration: none;
+}

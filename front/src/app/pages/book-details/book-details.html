@@ -1,0 +1,155 @@
+@if (isLoading()) {
+  <div class="skeleton-page" aria-hidden="true">
+    <div class="skeleton-cover-large"></div>
+    <div class="skeleton-body">
+      <div class="skeleton-bar skeleton-bar-long"></div>
+      <div class="skeleton-bar skeleton-bar-medium"></div>
+      <div class="skeleton-bar skeleton-bar-short"></div>
+      <div class="skeleton-chips">
+        <div class="skeleton-chip"></div>
+        <div class="skeleton-chip"></div>
+        <div class="skeleton-chip"></div>
+      </div>
+      <div class="skeleton-bar skeleton-bar-long"></div>
+      <div class="skeleton-bar skeleton-bar-long"></div>
+      <div class="skeleton-bar skeleton-bar-medium"></div>
+      <div class="skeleton-btn"></div>
+    </div>
+  </div>
+} @else if (isNotFound()) {
+  <div class="error-state">
+    <h2>{{ 'pages.bookDetails.notFoundTitle' | translate }}</h2>
+    <p>{{ 'pages.bookDetails.notFoundMessage' | translate }}</p>
+    <button type="button" class="btn btn-primary-app" (click)="onRetry()">
+      {{ 'pages.bookDetails.retry' | translate }}
+    </button>
+    <a class="btn btn-outline-secondary mt-3" routerLink="/catalog">
+      {{ 'pages.bookDetails.backToCatalog' | translate }}
+    </a>
+  </div>
+} @else if (hasError()) {
+  <div class="error-state">
+    <h2>{{ 'pages.bookDetails.loadErrorTitle' | translate }}</h2>
+    <p>{{ 'pages.bookDetails.loadErrorMessage' | translate }}</p>
+    <button type="button" class="btn btn-primary-app" (click)="onRetry()">
+      {{ 'pages.bookDetails.retry' | translate }}
+    </button>
+    <a class="btn btn-outline-secondary mt-3" routerLink="/catalog">
+      {{ 'pages.bookDetails.backToCatalog' | translate }}
+    </a>
+  </div>
+} @else if (book(); as b) {
+  <section class="book-details-page">
+    <div class="book-details-container">
+      <div class="cover-section" [style]="coverStyle()">
+        <app-book-cover
+          [coverUrl]="b.coverUrl"
+          [title]="b.title"
+          [width]="320"
+          [radius]="'16px'"
+        ></app-book-cover>
+      </div>
+
+      <div class="info-section">
+        <h1 class="book-title">{{ b.title }}</h1>
+
+        <div class="book-author">
+          <span>{{ 'pages.bookDetails.byAuthor' | translate }} </span>
+          <strong>{{ b.author?.name }}</strong>
+        </div>
+
+        <div
+          class="categories-chips"
+          role="group"
+          [attr.aria-label]="'pages.bookDetails.categories' | translate"
+        >
+          @for (cat of b.categories; track cat._id) {
+            <button type="button" class="category-chip" (click)="onCategoryClick(cat._id)">
+              {{ cat.name }}
+            </button>
+          }
+        </div>
+
+        @if (b.description) {
+          <div class="description">
+            <h3>{{ 'pages.bookDetails.description' | translate }}</h3>
+            <p>{{ b.description }}</p>
+          </div>
+        }
+
+        <dl class="meta-list">
+          <div class="meta-item">
+            <dt>{{ 'pages.bookDetails.language' | translate }}</dt>
+            <dd>{{ b.language ?? '—' }}</dd>
+          </div>
+          <div class="meta-item">
+            <dt>{{ 'pages.bookDetails.totalPages' | translate }}</dt>
+            <dd>{{ b.totalPages ?? '—' }}</dd>
+          </div>
+          <div class="meta-item">
+            <dt>{{ 'pages.bookDetails.reads' | translate }}</dt>
+            <dd>{{ b.readsCount ?? 0 }}</dd>
+          </div>
+          <div class="meta-item">
+            <dt>{{ 'pages.bookDetails.views' | translate }}</dt>
+            <dd>{{ b.viewsCount ?? 0 }}</dd>
+          </div>
+        </dl>
+
+        <div class="action-buttons">
+          @if (book() && (book()?.totalPages ?? 0) === 0) {
+            <span class="no-content-note">{{ 'pages.bookDetails.noContentYet' | translate }}</span>
+            @if (isAdmin()) {
+              <a
+                class="btn btn-primary-app btn-lg"
+                [routerLink]="['/admin/books', book()?._id, 'edit']"
+                [queryParams]="{ tab: 'content' }"
+              >
+                {{ 'pages.bookDetails.addContent' | translate }}
+              </a>
+            }
+          } @else {
+            <button
+              type="button"
+              class="btn btn-primary-app btn-lg"
+              (click)="onStartReading()"
+              [disabled]="!progressButtonAction()"
+            >
+              {{ progressButtonLabel() }}
+            </button>
+            @if (isAdmin()) {
+              <button type="button" class="btn btn-outline-secondary btn-lg" (click)="onEditBook()">
+                {{ 'pages.bookDetails.editBook' | translate }}
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-lg delete-btn"
+                [disabled]="deletingId()"
+                (click)="openDeleteBook(b)"
+              >
+                {{ 'pages.bookDetails.deleteBook' | translate }}
+              </button>
+            }
+            @if (progress()?.isFinished) {
+              <span class="finished-badge">{{ 'pages.bookDetails.finished' | translate }}</span>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <app-confirm-dialog
+    [open]="confirmOpen()"
+    [title]="'pages.bookDetails.confirmDelete.title' | translate"
+    [message]="
+      deleteTarget()
+        ? ('pages.bookDetails.confirmDelete.message' | translate: { title: deleteTarget()!.title })
+        : ''
+    "
+    [confirmLabel]="'pages.bookDetails.confirmDelete.confirm' | translate"
+    [cancelLabel]="'pages.bookDetails.confirmDelete.cancel' | translate"
+    (confirmed)="onConfirmDeleteBook()"
+    (cancelled)="confirmOpen.set(false)"
+  ></app-confirm-dialog>
+}

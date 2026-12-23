@@ -1,0 +1,91 @@
+<div class="category-chips" role="group" [attr.aria-label]="'nav.categories' | translate">
+  <div class="chips-row">
+    <button
+      type="button"
+      class="chip"
+      [class.active]="isAllSelected()"
+      [attr.aria-pressed]="isAllSelected()"
+      (click)="select(null)"
+    >
+      {{ 'pages.catalog.allCategories' | translate }}
+    </button>
+
+    @if (selectedId()) {
+      <button
+        type="button"
+        class="chip selected-chip"
+        [attr.aria-pressed]="true"
+        [attr.aria-label]="selectedCategory()?.name || ''"
+      >
+        {{ selectedCategory()?.name }}
+        <button
+          type="button"
+          class="chip-remove"
+          (click)="clearSelection(); $event.stopPropagation()"
+          aria-label="{{ 'common.clear' | translate }}"
+        >
+          &times;
+        </button>
+      </button>
+      <button
+        type="button"
+        class="chip more-btn"
+        [attr.aria-expanded]="isPanelOpen()"
+        (click)="togglePanel()"
+      >
+        {{ 'pages.catalog.changeCategory' | translate }}
+      </button>
+    } @else {
+      @for (category of visibleCategories(); track category._id) {
+        <button
+          type="button"
+          class="chip"
+          [class.active]="selectedId() === category._id"
+          [attr.aria-pressed]="selectedId() === category._id"
+          (click)="select(category._id)"
+        >
+          {{ category.name }}
+        </button>
+      }
+      @if (hasMore()) {
+        <button
+          type="button"
+          class="chip more-btn"
+          [attr.aria-expanded]="isPanelOpen()"
+          (click)="togglePanel()"
+        >
+          {{ 'pages.catalog.more' | translate }}
+        </button>
+      }
+    }
+  </div>
+
+  @if (isPanelOpen()) {
+    <div
+      class="chip-panel"
+      role="listbox"
+      aria-label="{{ 'pages.catalog.chooseCategory' | translate }}"
+    >
+      <button
+        type="button"
+        class="chip"
+        [class.active]="isAllSelected()"
+        [attr.aria-pressed]="isAllSelected()"
+        (click)="select(null)"
+      >
+        {{ 'pages.catalog.allCategories' | translate }}
+      </button>
+      @for (category of categories(); track category._id) {
+        <button
+          type="button"
+          class="chip"
+          [class.active]="selectedId() === category._id"
+          [attr.aria-pressed]="selectedId() === category._id"
+          (click)="select(category._id)"
+        >
+          {{ category.name }}
+        </button>
+      }
+    </div>
+  }
+</div>

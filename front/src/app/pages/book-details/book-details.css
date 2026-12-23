@@ -1,0 +1,272 @@
+.book-details-page {
+  padding: 3rem 0 4rem;
+}
+
+.book-details-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .book-details-container {
+    grid-template-columns: 320px 1fr;
+  }
+}
+
+.cover-section {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(43, 33, 24, 0.12);
+}
+
+.cover-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  filter: blur(40px);
+  opacity: 0.35;
+  z-index: -1;
+}
+
+.info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.book-title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--text);
+}
+
+.book-author {
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+.categories-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.875rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.category-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.category-chip:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.description h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  color: var(--text);
+}
+
+.description p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.meta-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem 1.5rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+@media (min-width: 576px) {
+  .meta-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.meta-item dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.meta-item dd {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.no-content-note {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 0.5rem 0;
+}
+
+.btn-lg {
+  min-height: 48px;
+  padding-inline: 2rem;
+  font-size: 1.0625rem;
+}
+
+.finished-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.skeleton-page {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.skeleton-cover-large {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 320 / 460;
+  margin: 0 auto 1.5rem;
+  background: #e9e1d2;
+  border-radius: 16px;
+  animation: skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+.skeleton-body {
+  padding: 0 1rem;
+}
+
+.skeleton-bar {
+  height: 1rem;
+  border-radius: 999px;
+  background: #e9e1d2;
+  animation: skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+.skeleton-bar-long {
+  width: 80%;
+}
+
+.skeleton-bar-medium {
+  width: 55%;
+  margin-top: 0.5rem;
+}
+
+.skeleton-bar-short {
+  width: 35%;
+  margin-top: 0.5rem;
+}
+
+.skeleton-chips {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.skeleton-chip {
+  width: 80px;
+  height: 32px;
+  border-radius: 999px;
+  background: #e9e1d2;
+  animation: skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+.skeleton-btn {
+  width: 200px;
+  height: 48px;
+  margin-top: 1.5rem;
+  border-radius: 12px;
+  background: #e9e1d2;
+  animation: skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.error-state {
+  max-width: 480px;
+  margin: 3rem auto;
+  padding: 2.5rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.error-state h2 {
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+
+.error-state p {
+  color: var(--muted);
+  margin: 0 0 1.5rem;
+}
+
+.error-state .btn-primary-app {
+  min-width: 120px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-cover-large,
+  .skeleton-bar,
+  .skeleton-chip,
+  .skeleton-btn {
+    animation: none;
+  }
+}

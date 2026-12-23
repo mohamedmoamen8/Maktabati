@@ -1,0 +1,113 @@
+<section class="admin-page">
+  <header class="page-header">
+    <h1>{{ 'pages.authors.title' | translate }}</h1>
+  </header>
+
+  @if (isLoading()) {
+    <div class="state-block">
+      <p class="state-message">{{ 'common.loading' | translate }}</p>
+    </div>
+  } @else if (hasError()) {
+    <div class="state-block">
+      <p class="state-message">{{ 'pages.authors.loadError' | translate }}</p>
+      <button type="button" class="btn btn-primary-app" (click)="onRetry()">
+        {{ 'common.retry' | translate }}
+      </button>
+    </div>
+  } @else {
+    <div class="table-container">
+      <table class="books-table">
+        <thead>
+          <tr>
+            <th>{{ 'pages.authors.col.name' | translate }}</th>
+            <th>{{ 'pages.authors.col.actions' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (author of authors(); track trackById) {
+            <tr>
+              <td class="col-name">
+                @if (editingId() === author._id) {
+                  <input
+                    class="form-control"
+                    [formControl]="getEditControl(author._id)"
+                    (keydown.enter)="onEditSave(author._id)"
+                    (keydown.escape)="onEditCancel(author._id)"
+                  />
+                } @else {
+                  {{ author.name }}
+                }
+              </td>
+              <td class="col-actions">
+                @if (editingId() === author._id) {
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary btn-sm"
+                    (click)="onEditSave(author._id)"
+                    [disabled]="savingId() === author._id"
+                  >
+                    {{ 'common.save' | translate }}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary btn-sm"
+                    (click)="onEditCancel(author._id)"
+                  >
+                    {{ 'common.cancel' | translate }}
+                  </button>
+                } @else {
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary btn-sm edit-btn"
+                    (click)="onEditStart(author._id)"
+                  >
+                    {{ 'pages.authors.edit' | translate }}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary btn-sm delete-btn"
+                    [disabled]="deletingId() === author._id"
+                    (click)="openDelete(author)"
+                  >
+                    {{ 'pages.authors.delete' | translate }}
+                  </button>
+                }
+              </td>
+            </tr>
+          }
+          @if (authors().length === 0) {
+            <tr>
+              <td colspan="2">{{ 'pages.authors.empty' | translate }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="add-row">
+      <input
+        class="form-control"
+        [formControl]="addControl"
+        [placeholder]="'pages.authors.addPlaceholder' | translate"
+        (keydown.enter)="onAddKeyDown($event)"
+      />
+      <button type="button" class="btn btn-primary-app" (click)="onAddAuthor()">
+        {{ 'pages.authors.add' | translate }}
+      </button>
+    </div>
+
+    <app-confirm-dialog
+      [open]="confirmOpen()"
+      [title]="'pages.authors.confirmDelete.title' | translate"
+      [message]="
+        deleteTarget()
+          ? ('pages.authors.confirmDelete.message' | translate: { name: deleteTarget()!.name })
+          : ''
+      "
+      [confirmLabel]="'pages.authors.confirmDelete.confirm' | translate"
+      [cancelLabel]="'pages.authors.confirmDelete.cancel' | translate"
+      (confirmed)="onConfirmDelete()"
+      (cancelled)="confirmOpen.set(false)"
+    ></app-confirm-dialog>
+  }
+</section>

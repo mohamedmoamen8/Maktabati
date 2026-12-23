@@ -1,0 +1,20 @@
+.admin-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.admin-content {
+  flex: 1;
+  padding: 1.5rem;
+  width: 100%;
+}
+
+@media (max-width: 991px) {
+  .admin-shell {
+    flex-direction: column;
+  }
+  .admin-content {
+    padding: 1rem;
+  }
+}

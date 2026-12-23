@@ -1,0 +1,182 @@
+<section class="home-page">
+  <div class="container">
+    <!-- Continue Reading -->
+    <section class="home-section" aria-label="{{ 'pages.home.continueReading' | translate }}">
+      <h2 class="section-title">{{ 'pages.home.continueReading' | translate }}</h2>
+      @if (continueLoading() && continueBook() === null) {
+        <div class="skeleton-row" aria-hidden="true">
+          <app-skeleton class="skeleton-wide"></app-skeleton>
+          <app-skeleton class="skeleton-wide"></app-skeleton>
+        </div>
+      } @else if (continueError()) {
+        <div class="state-block">
+          <p class="state-message">{{ 'pages.home.error' | translate }}</p>
+          <button type="button" class="btn btn-primary-app" (click)="loadContinueReadingRetry()">
+            {{ 'pages.home.retry' | translate }}
+          </button>
+        </div>
+      } @else if (continueBook()) {
+        <div class="continue-card">
+          <app-book-cover
+            [coverUrl]="continueBook()!.coverUrl"
+            [title]="continueBook()!.title"
+            [width]="120"
+            [radius]="'12px'"
+          ></app-book-cover>
+          <div class="continue-info">
+            <span class="continue-title">{{ continueBook()!.title }}</span>
+            <span class="continue-author">{{ continueBook()!.author?.name }}</span>
+            <div class="continue-progress">
+              <div class="progress-track">
+                <div class="progress-fill" [style.width.%]="continueReadingPercent()"></div>
+              </div>
+              <span class="progress-text">
+                {{ continueProgress()?.lastPage }} / {{ continueProgress()?.totalPages }}
+              </span>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary-app continue-btn"
+              (click)="goToReader(continueBook()!._id, continueProgress()?.lastPage ?? 1)"
+            >
+              {{
+                'pages.myLibrary.inProgress.continueFromPage'
+                  | translate: { page: continueProgress()?.lastPage ?? 1 }
+              }}
+            </button>
+          </div>
+        </div>
+      } @else {
+        <div class="state-block">
+          <p class="state-message">{{ 'pages.homeLibrary.inProgress.empty' | translate }}</p>
+        </div>
+      }
+    </section>
+
+    <!-- Category Chips -->
+    <section class="home-section" aria-label="{{ 'nav.categories' | translate }}">
+      <h2 class="section-title">{{ 'nav.categories' | translate }}</h2>
+      @if (categoriesLoading() && categories().length === 0) {
+        <div class="chips-skeleton" aria-hidden="true">
+          @for (item of skeletonItems.slice(0, 4); track item) {
+            <app-skeleton class="skeleton-chip"></app-skeleton>
+          }
+        </div>
+      } @else {
+        @if (categoriesError()) {
+          <div class="state-block chips-error">
+            <p class="state-message">{{ 'pages.home.error' | translate }}</p>
+            <button type="button" class="btn btn-primary-app" (click)="loadCategoriesRetry()">
+              {{ 'pages.home.retry' | translate }}
+            </button>
+          </div>
+        }
+        @if (categories().length > 0) {
+          <app-category-chips
+            [categories]="categories()"
+            [selectedId]="null"
+            (selected)="goToCatalog($event)"
+          ></app-category-chips>
+        } @else if (!categoriesError() && !categoriesLoading()) {
+          <div class="state-block">
+            <p class="state-message">{{ 'pages.catalog.emptyTitle' | translate }}</p>
+          </div>
+        }
+      }
+    </section>
+
+    <!-- Most Read -->
+    <section class="home-section" aria-label="{{ 'pages.home.mostRead' | translate }}">
+      <h2 class="section-title">{{ 'pages.home.mostRead' | translate }}</h2>
+      @if (mostReadLoading() && mostReadBooks().length === 0) {
+        <div class="books-grid" aria-hidden="true">
+          @for (item of skeletonItems; track item) {
+            <app-skeleton class="skeleton-card"></app-skeleton>
+          }
+        </div>
+      } @else if (mostReadError()) {
+        <div class="state-block">
+          <p class="state-message">{{ 'pages.home.error' | translate }}</p>
+          <button type="button" class="btn btn-primary-app" (click)="loadMostReadRetry()">
+            {{ 'pages.home.retry' | translate }}
+          </button>
+        </div>
+      } @else if (mostReadBooks().length > 0) {
+        <div class="books-grid ranked">
+          @for (book of mostReadBooks(); track book._id; let i = $index) {
+            <app-book-card [book]="book" [rank]="i + 1"></app-book-card>
+          }
+        </div>
+      } @else {
+        <div class="state-block">
+          <p class="state-message">{{ 'pages.home.empty' | translate }}</p>
+        </div>
+      }
+    </section>
+
+    <!-- Recommended / Most Viewed -->
+    <section class="home-section" aria-label="{{ recommendedTitle() | translate }}">
+      <h2 class="section-title">{{ recommendedTitle() | translate }}</h2>
+      @if (isLogged()) {
+        <p class="section-subtitle">{{ 'pages.home.recommendedSubtitle' | translate }}</p>
+      }
+      @if (recommendedLoading() && recommendedBooks().length === 0) {
+        <div class="books-grid" aria-hidden="true">
+          @for (item of skeletonItems; track item) {
+            <app-skeleton class="skeleton-card"></app-skeleton>
+          }
+        </div>
+      } @else if (recommendedError()) {
+        <div class="state-block">
+          <p class="state-message">{{ 'pages.home.error' | translate }}</p>
+          <button type="button" class="btn btn-primary-app" (click)="loadRecommendedRetry()">
+            {{ 'pages.home.retry' | translate }}
+          </button>
+        </div>
+      } @else if (recommendedBooks().length > 0) {
+        <div class="books-grid">
+          @for (book of recommendedBooks(); track book._id) {
+            <app-book-card [book]="book"></app-book-card>
+          }
+        </div>
+      } @else {
+        <div class="state-block">
+          <p class="state-message">{{ 'pages.home.empty' | translate }}</p>
+        </div>
+      }
+    </section>
+
+    <!-- Monthly Report Banner -->
+    @if (isLogged()) {
+      <section
+        class="home-section report-banner"
+        aria-label="{{ 'pages.home.monthlyReport' | translate }}"
+      >
+        @if (monthlyReportLoading() && monthlyReport() === null) {
+          <div class="skeleton-row" aria-hidden="true">
+            <app-skeleton class="skeleton-wide"></app-skeleton>
+          </div>
+        } @else if (monthlyReportError()) {
+          <div class="state-block">
+            <p class="state-message">{{ 'pages.home.error' | translate }}</p>
+            <button type="button" class="btn btn-primary-app" (click)="loadMonthlyReportRetry()">
+              {{ 'pages.home.retry' | translate }}
+            </button>
+          </div>
+        } @else if (monthlyReport()) {
+          <div class="report-banner-card">
+            <h3 class="report-banner-title">
+              {{
+                'pages.home.reportBannerText'
+                  | translate: { author: monthlyReport()!.matchedAuthor?.author?.name ?? '—' }
+              }}
+            </h3>
+            <button type="button" class="btn btn-primary-app" (click)="goToReport()">
+              {{ 'pages.home.viewReport' | translate }}
+            </button>
+          </div>
+        }
+      </section>
+    }
+  </div>
+</section>

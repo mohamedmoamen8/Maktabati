@@ -1,0 +1,12 @@
+<button
+  type="button"
+  class="btn btn-outline-secondary language-switcher"
+  [attr.aria-label]="'nav.switchLanguage' | translate"
+  (click)="languageService.toggleLanguage()"
+>
+  @if (languageService.lang() === 'ar') {
+    EN
+  } @else {
+    ع
+  }
+</button>

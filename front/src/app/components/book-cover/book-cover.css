@@ -1,0 +1,60 @@
+.book-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.book-cover-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  background: var(--cover-1);
+}
+
+.book-cover-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  color: #fff8ee;
+  text-align: center;
+}
+
+.placeholder-title {
+  font-size: clamp(0.9rem, 1.6vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-align: center;
+}
+
+.cover-variant-1 .book-cover-placeholder {
+  background: linear-gradient(160deg, var(--cover-1) 0%, #5d381e 100%);
+}
+.cover-variant-2 .book-cover-placeholder {
+  background: linear-gradient(160deg, var(--cover-2) 0%, #1d4439 100%);
+}
+.cover-variant-3 .book-cover-placeholder {
+  background: linear-gradient(160deg, var(--cover-3) 0%, #5a274d 100%);
+}
+.cover-variant-4 .book-cover-placeholder {
+  background: linear-gradient(160deg, var(--cover-4) 0%, #2d394d 100%);
+}
+.cover-variant-5 .book-cover-placeholder {
+  background: linear-gradient(160deg, var(--cover-5) 0%, #782f24 100%);
+}
+.cover-variant-6 .book-cover-placeholder {
+  background: linear-gradient(160deg, var(--cover-6) 0%, #435524 100%);
+}

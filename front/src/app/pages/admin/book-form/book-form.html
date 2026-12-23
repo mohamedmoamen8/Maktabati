@@ -1,0 +1,390 @@
+<section class="book-form-page">
+  <header class="page-header">
+    <h1>
+      {{
+        isEdit()
+          ? ('pages.bookForm.editTitle' | translate)
+          : ('pages.bookForm.createTitle' | translate)
+      }}
+    </h1>
+  </header>
+
+  @if (isLoading()) {
+    <div class="skeleton-card" aria-hidden="true">
+      <app-skeleton class="skeleton-text"></app-skeleton>
+    </div>
+  } @else if (isNotFound()) {
+    <div class="state-block">
+      <h2 class="state-title">{{ 'pages.bookDetails.notFoundTitle' | translate }}</h2>
+      <p class="state-message">{{ 'pages.bookDetails.notFoundMessage' | translate }}</p>
+    </div>
+  } @else if (hasError()) {
+    <div class="state-block">
+      <p class="state-message">{{ 'pages.bookDetails.loadErrorMessage' | translate }}</p>
+      <button type="button" class="btn btn-primary-app" (click)="onRetry()">
+        {{ 'pages.bookDetails.retry' | translate }}
+      </button>
+    </div>
+  } @else {
+    <div class="book-tabs">
+      <button
+        type="button"
+        class="tab-btn"
+        [class.active]="activeTab() === 'info'"
+        (click)="activeTab.set('info')"
+      >
+        {{ 'pages.bookForm.tab.info' | translate }}
+      </button>
+      <button
+        type="button"
+        class="tab-btn"
+        [class.active]="activeTab() === 'content'"
+        [disabled]="!isEdit()"
+        (click)="isEdit() ? activeTab.set('content') : null"
+      >
+        {{ 'pages.bookForm.tab.content' | translate }}
+      </button>
+    </div>
+
+    @if (activeTab() === 'info') {
+      <form (submit)="onSubmit($event)" novalidate>
+        <div class="mb-3">
+          <label for="book-title" class="form-label required">
+            {{ 'pages.bookForm.fields.title' | translate }}
+          </label>
+          <input
+            id="book-title"
+            type="text"
+            class="form-control"
+            [formField]="titleField()"
+            [class.is-invalid]="showError(titleField())"
+            placeholder="{{ 'pages.bookForm.fields.title' | translate }}"
+          />
+          @if (showError(titleField())) {
+            <div class="invalid-feedback d-block">{{ fieldError(titleField()) }}</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label required">
+            {{ 'pages.bookForm.fields.author' | translate }}
+          </label>
+          <select
+            class="form-select"
+            [value]="model().authorId"
+            (change)="onAuthorSelect(selValue($event))"
+          >
+            <option value="">{{ 'pages.bookForm.author.choose' | translate }}</option>
+            @for (author of authors(); track author._id) {
+              <option [value]="author._id">{{ author.name }}</option>
+            }
+          </select>
+          @if (authorsError()) {
+            <div class="state-block authors-error">
+              <p class="state-message">
+                {{ 'pages.bookForm.errors.authorsLoadError' | translate }}
+              </p>
+              <button type="button" class="btn btn-primary-app" (click)="onRetryAuthors()">
+                {{ 'common.retry' | translate }}
+              </button>
+            </div>
+          } @else {
+            <div class="author-new mt-2">
+              <label class="form-label">
+                {{ 'pages.bookForm.author.orNew' | translate }}
+              </label>
+              <input
+                class="form-control"
+                type="text"
+                [value]="model().authorNewName"
+                (input)="onAuthorNewName(txtValue($event))"
+                placeholder="{{ 'pages.bookForm.author.newPlaceholder' | translate }}"
+              />
+            </div>
+          }
+          @if (apiErrorKey() === 'pages.bookForm.errors.authorRequired' || apiErrorText()) {
+            <div class="invalid-feedback d-block">
+              {{ apiErrorKey() | translate }}{{ apiErrorText() }}
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label required">
+            {{ 'pages.bookForm.fields.categories' | translate }}
+          </label>
+          <div class="category-checkboxes">
+            @if (categoriesError()) {
+              <div class="state-block categories-error">
+                <p class="state-message">
+                  {{ 'pages.bookForm.errors.categoriesLoadError' | translate }}
+                </p>
+                <button type="button" class="btn btn-primary-app" (click)="onRetryCategories()">
+                  {{ 'common.retry' | translate }}
+                </button>
+              </div>
+            } @else {
+              @for (category of categories(); track category._id) {
+                <label class="checkbox-item">
+                  <input
+                    type="checkbox"
+                    [checked]="model().categories.includes(category._id)"
+                    (change)="onToggleCategory(category._id)"
+                  />
+                  {{ category.name }}
+                </label>
+              }
+            }
+          </div>
+          @if (showError(categoriesField())) {
+            <div class="invalid-feedback d-block">{{ fieldError(categoriesField()) }}</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label required">
+            {{ 'pages.bookForm.fields.language' | translate }}
+          </label>
+          <select
+            class="form-select"
+            [value]="model().language"
+            (change)="onLanguageChange(selValue($event))"
+          >
+            @for (opt of languageOptions; track opt.value) {
+              <option [value]="opt.value">{{ opt.label | translate }}</option>
+            }
+          </select>
+          @if (showError(languageField())) {
+            <div class="invalid-feedback d-block">{{ fieldError(languageField()) }}</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">
+            {{ 'pages.bookForm.fields.themeColor' | translate }}
+          </label>
+          <div class="color-picker">
+            <input
+              type="color"
+              class="form-control-color"
+              [value]="model().themeColor"
+              (input)="onThemeColorChange(txtValue($event))"
+            />
+            <input
+              type="text"
+              class="form-control"
+              [value]="model().themeColor"
+              (input)="onThemeColorChange(txtValue($event))"
+              placeholder="#7a4b2a"
+              maxlength="7"
+            />
+          </div>
+          @if (showError(themeColorField())) {
+            <div class="invalid-feedback d-block">{{ fieldError(themeColorField()) }}</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">
+            {{ 'pages.bookForm.fields.subjects' | translate }}
+          </label>
+          <input
+            type="text"
+            class="form-control"
+            [value]="model().subjects"
+            (input)="onSubjectsChange(txtValue($event))"
+            placeholder="{{ 'pages.bookForm.fields.subjectsPlaceholder' | translate }}"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">
+            {{ 'pages.bookForm.fields.description' | translate }}
+          </label>
+          <textarea
+            class="form-control"
+            rows="4"
+            [value]="model().description"
+            (input)="onDescriptionChange(taValue($event))"
+            placeholder="{{ 'pages.bookForm.fields.descriptionPlaceholder' | translate }}"
+          ></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">
+            {{ 'pages.bookForm.fields.cover' | translate }}
+          </label>
+          <input
+            type="file"
+            class="form-control"
+            accept="image/jpeg,image/png,image/webp"
+            (change)="onCoverPick($event)"
+          />
+          <div class="cover-preview" [class.has-preview]="coverPreview()">
+            @if (coverPreview()) {
+              <img [src]="coverPreview()" class="preview-img" alt="" />
+            } @else {
+              <app-book-cover
+                [coverUrl]="book()?.coverUrl"
+                [title]="model().title || 'Book'"
+                [variant]="null"
+                [width]="112"
+                radius="8px"
+              ></app-book-cover>
+            }
+          </div>
+          @if (
+            apiErrorKey() === 'pages.bookForm.errors.coverType' ||
+            apiErrorKey() === 'pages.bookForm.errors.coverSize'
+          ) {
+            <div class="invalid-feedback d-block">{{ apiErrorText() }}</div>
+          } @else if (apiErrorText()) {
+            <div class="invalid-feedback d-block">{{ apiErrorText() }}</div>
+          }
+          <small class="form-text">{{ 'pages.bookForm.coverHint' | translate }}</small>
+        </div>
+
+        @if (apiErrorKey()) {
+          <div class="alert alert-danger" role="alert">
+            {{ apiErrorKey() | translate }}
+          </div>
+        } @else if (apiErrorText()) {
+          <div class="alert alert-danger" role="alert">
+            {{ apiErrorText() }}
+          </div>
+        }
+
+        <button
+          type="submit"
+          class="btn btn-primary-app"
+          [disabled]="submitting() || form().invalid()"
+        >
+          @if (submitting()) {
+            {{ 'pages.bookForm.saving' | translate }}
+          } @else {
+            {{
+              isEdit()
+                ? ('pages.bookForm.update' | translate)
+                : ('pages.bookForm.create' | translate)
+            }}
+          }
+        </button>
+        <button
+          type="button"
+          class="btn btn-outline-secondary ms-2"
+          (click)="router.navigate(['/admin/books'])"
+        >
+          {{ 'common.cancel' | translate }}
+        </button>
+      </form>
+    }
+    @if (activeTab() === 'content') {
+      <div class="content-tab">
+        <div class="mb-3">
+          <label class="form-label">{{ 'pages.bookContent.mode' | translate }}</label>
+          <div class="toggle-group">
+            <button
+              type="button"
+              class="toggle-btn"
+              [class.active]="contentMode() === 'file'"
+              (click)="onContentModeChange('file')"
+            >
+              {{ 'pages.bookContent.uploadFile' | translate }}
+            </button>
+            <button
+              type="button"
+              class="toggle-btn"
+              [class.active]="contentMode() === 'text'"
+              (click)="onContentModeChange('text')"
+            >
+              {{ 'pages.bookContent.pasteText' | translate }}
+            </button>
+          </div>
+        </div>
+
+        @if (contentMode() === 'file') {
+          <div class="mb-3">
+            <label class="form-label required">
+              {{ 'pages.bookContent.selectFile' | translate }}
+            </label>
+            <input
+              type="file"
+              class="form-control"
+              accept=".txt"
+              (change)="onContentFilePick($event)"
+            />
+            @if (contentFile()) {
+              <div class="file-selected">{{ contentFile()!.name }}</div>
+            }
+            <small class="form-text">
+              {{ 'pages.bookContent.fileHint' | translate }}
+            </small>
+          </div>
+        } @else {
+          <div class="mb-3">
+            <label class="form-label required">
+              {{ 'pages.bookContent.pasteLabel' | translate }}
+            </label>
+            <textarea
+              class="form-control"
+              rows="10"
+              [value]="contentText()"
+              (input)="onContentTextChange(txtValue($event))"
+              placeholder="{{ 'pages.bookContent.pastePlaceholder' | translate }}"
+            ></textarea>
+          </div>
+        }
+
+        @if (
+          apiErrorKey() === 'pages.bookContent.errors.notTxt' ||
+          apiErrorKey() === 'pages.bookContent.errors.sizeExceeded' ||
+          apiErrorKey() === 'pages.bookContent.errors.noContent'
+        ) {
+          <div class="alert alert-danger" role="alert">
+            {{ apiErrorKey() | translate }}
+          </div>
+        } @else if (apiErrorText()) {
+          <div class="alert alert-danger" role="alert">
+            {{ apiErrorText() }}
+          </div>
+        }
+
+        <button
+          type="button"
+          class="btn btn-primary-app"
+          [disabled]="uploadingContent() || (!contentFile() && !contentText().trim())"
+          (click)="openReplaceConfirm()"
+        >
+          @if (uploadingContent()) {
+            {{ 'pages.bookContent.replacing' | translate }}
+          } @else {
+            {{ 'pages.bookContent.replaceContent' | translate }}
+          }
+        </button>
+
+        @if (contentResult()) {
+          <div class="content-result mt-3">
+            <p>
+              <strong>{{ 'pages.bookContent.totalPages' | translate }}:</strong>
+              {{ contentResult()!.totalPages }}
+              {{ 'pages.bookContent.pages' | translate }}
+            </p>
+            <button type="button" class="btn btn-outline-secondary btn-sm" (click)="onOpenReader()">
+              {{ 'pages.bookContent.openReader' | translate }}
+            </button>
+          </div>
+        }
+      </div>
+    }
+
+    <app-confirm-dialog
+      [open]="replaceConfirmOpen()"
+      [title]="'pages.bookContent.replaceConfirm.title' | translate"
+      [message]="'pages.bookContent.replaceConfirm.message' | translate"
+      [confirmLabel]="'pages.bookContent.replaceConfirm.confirm' | translate"
+      [cancelLabel]="'pages.bookContent.replaceConfirm.cancel' | translate"
+      (confirmed)="onConfirmReplace()"
+      (cancelled)="replaceConfirmOpen.set(false)"
+    ></app-confirm-dialog>
+  }
+</section>

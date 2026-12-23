@@ -1,0 +1,76 @@
+<section class="auth-page">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-5">
+        <div class="card auth-card">
+          <div class="card-body">
+            <h1 class="auth-title">{{ 'pages.login.title' | translate }}</h1>
+
+            <form (submit)="onSubmit($event)" novalidate>
+              <div class="mb-3">
+                <label for="login-email" class="form-label">
+                  {{ 'auth.email' | translate }}
+                </label>
+                <input
+                  id="login-email"
+                  type="email"
+                  class="form-control"
+                  autocomplete="email"
+                  [formField]="form.email"
+                  [class.is-invalid]="showError(form.email)"
+                />
+                @if (showError(form.email)) {
+                  <div class="invalid-feedback d-block">{{ fieldError(form.email) }}</div>
+                }
+              </div>
+
+              <div class="mb-3">
+                <label for="login-password" class="form-label">
+                  {{ 'auth.password' | translate }}
+                </label>
+                <input
+                  id="login-password"
+                  type="password"
+                  class="form-control"
+                  autocomplete="current-password"
+                  [formField]="form.password"
+                  [class.is-invalid]="showError(form.password)"
+                />
+                @if (showError(form.password)) {
+                  <div class="invalid-feedback d-block">{{ fieldError(form.password) }}</div>
+                }
+              </div>
+
+              @if (apiErrorKey()) {
+                <div class="alert alert-danger" role="alert">
+                  {{ apiErrorKey() | translate }}
+                </div>
+              } @else if (apiErrorText()) {
+                <div class="alert alert-danger" role="alert">
+                  {{ apiErrorText() }}
+                </div>
+              }
+
+              <button
+                type="submit"
+                class="btn btn-primary-app w-100"
+                [disabled]="submitting() || form().invalid()"
+              >
+                @if (submitting()) {
+                  {{ 'auth.loggingIn' | translate }}
+                } @else {
+                  {{ 'auth.login' | translate }}
+                }
+              </button>
+            </form>
+
+            <p class="auth-switch">
+              {{ 'auth.noAccount' | translate }}
+              <a routerLink="/signup">{{ 'auth.signup' | translate }}</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,227 @@
+.books-table-section {
+  display: block;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.books-search {
+  flex: 1 1 100%;
+  min-height: 48px;
+  border-radius: 12px;
+}
+
+@media (min-width: 576px) {
+  .books-search {
+    flex: 1 1 320px;
+  }
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-label {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.filter-select {
+  min-height: 44px;
+  border-radius: 10px;
+  max-width: 12rem;
+}
+
+.no-content-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-size: 0.875rem;
+  color: var(--text);
+  cursor: pointer;
+  margin: 0;
+}
+
+.no-content-toggle input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--primary);
+}
+
+.sort-wrapper {
+  margin-inline-start: auto;
+}
+
+@media (max-width: 575.98px) {
+  .sort-wrapper {
+    margin-inline-start: 0;
+  }
+
+  .filter-select {
+    max-width: 100%;
+  }
+
+  .filters {
+    flex: 1 1 100%;
+  }
+
+  .filters .filter-select {
+    flex: 1;
+  }
+}
+
+.table-container {
+  overflow-x: auto;
+  max-width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.books-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.books-table th {
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 1rem;
+  text-align: start;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.books-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--text);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.books-table tr:last-child td {
+  border-bottom: none;
+}
+
+.col-cover {
+  width: 70px;
+}
+
+.col-title {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.col-actions {
+  width: 130px;
+}
+
+.btn-sm {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.delete-btn {
+  color: #a54a3a;
+  border-color: #a54a3a;
+}
+
+.delete-btn:hover:not(:disabled) {
+  background: #a54a3a;
+  color: #fff;
+}
+
+.col-pages,
+.col-reads,
+.col-views,
+.col-language {
+  text-align: center;
+}
+
+.skeleton-table {
+  visibility: hidden;
+}
+
+.skeleton-cover {
+  width: 56px;
+  height: 84px;
+  border-radius: 6px;
+}
+
+.skeleton-text {
+  display: inline-block;
+  width: 4rem;
+  height: 0.9rem;
+  border-radius: 4px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.pagination-info {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.state-block {
+  padding: 2rem;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.state-message {
+  color: var(--text);
+  margin: 0 0 1rem;
+}
+
+.state-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 0.5rem;
+}
+
+.badge-no-content {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  background: rgba(165, 74, 58, 0.12);
+  color: #a54a3a;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}

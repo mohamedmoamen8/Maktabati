@@ -1,0 +1,100 @@
+<section class="catalog-page">
+  <div class="container">
+    <div class="catalog-header">
+      <h1>{{ 'pages.catalog.title' | translate }}</h1>
+      @if (isAdmin()) {
+        <a
+          class="btn btn-primary-app"
+          routerLink="/admin/books/new"
+        >
+          {{ 'pages.catalog.addBook' | translate }}
+        </a>
+      }
+    </div>
+    <p class="catalog-description">{{ 'pages.catalog.description' | translate }}</p>
+
+    <div class="catalog-toolbar">
+      <input
+        class="form-control catalog-search"
+        type="search"
+        [formControl]="searchControl"
+        [attr.aria-label]="'nav.search' | translate"
+        [placeholder]="'nav.searchPlaceholder' | translate"
+      />
+      <div class="sort-wrapper">
+        <label class="sort-label" for="catalogSort">
+          {{ 'pages.catalog.sortLabel' | translate }}
+        </label>
+        <select
+          id="catalogSort"
+          class="form-select sort-select"
+          [value]="selectedSort()"
+          [attr.aria-label]="'pages.catalog.sortLabel' | translate"
+          (change)="onSortChange($event)"
+        >
+          <option value="mostRead">{{ 'pages.catalog.sort.mostRead' | translate }}</option>
+          <option value="mostViewed">{{ 'pages.catalog.sort.mostViewed' | translate }}</option>
+          <option value="newest">{{ 'pages.catalog.sort.newest' | translate }}</option>
+        </select>
+      </div>
+    </div>
+
+    <app-category-chips
+      [categories]="categories()"
+      [selectedId]="selectedCategory()"
+      (selected)="onCategorySelect($event)"
+    ></app-category-chips>
+
+    @if (books().length > 0) {
+      <p class="results-count">{{ resultsCountLabel() }}</p>
+    }
+
+    @if (isLoading() && books().length === 0) {
+      <div class="books-grid" aria-hidden="true">
+        @for (item of skeletonItems; track item) {
+          <app-skeleton></app-skeleton>
+        }
+      </div>
+    } @else if (hasError() && books().length === 0) {
+      <div class="state-block">
+        <p class="state-message">{{ 'pages.catalog.loadError' | translate }}</p>
+        <button type="button" class="btn btn-primary-app retry-btn" (click)="onRetry()">
+          {{ 'pages.catalog.retry' | translate }}
+        </button>
+      </div>
+    } @else if (books().length === 0) {
+      <div class="state-block">
+        <h2 class="state-title">{{ 'pages.catalog.emptyTitle' | translate }}</h2>
+        <p class="state-message">{{ 'pages.catalog.emptyMessage' | translate }}</p>
+      </div>
+    } @else {
+      <div class="books-grid">
+        @for (book of books(); track book._id) {
+          <app-book-card [book]="book"></app-book-card>
+        }
+      </div>
+
+      @if (hasError()) {
+        <div class="state-block state-block-inline">
+          <p class="state-message">{{ 'pages.catalog.loadError' | translate }}</p>
+          <button type="button" class="btn btn-primary-app retry-btn" (click)="onRetry()">
+            {{ 'pages.catalog.retry' | translate }}
+          </button>
+        </div>
+      }
+
+      @if (hasMore()) {
+        <div class="load-more-wrapper">
+          <button
+            type="button"
+            class="btn btn-primary-app load-more-btn"
+            [disabled]="isLoadingMore()"
+            (click)="onLoadMore()"
+          >
+            {{ (isLoadingMore() ? 'common.loading' : 'pages.catalog.loadMore') | translate }}
+          </button>
+        </div>
+      }
+    }
+  </div>
+</section>

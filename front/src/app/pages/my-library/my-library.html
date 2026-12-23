@@ -1,0 +1,224 @@
+<section class="my-library-page">
+  <div class="container">
+    <h1>{{ 'pages.myLibrary.title' | translate }}</h1>
+    <p class="library-description">{{ 'pages.myLibrary.description' | translate }}</p>
+
+    <!-- Tabs -->
+    <div
+      class="library-tabs"
+      role="tablist"
+      aria-label="{{ 'pages.myLibrary.tabs.inProgress' | translate }}"
+    >
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="activeTab() === 'inProgress'"
+        [class.active]="activeTab() === 'inProgress'"
+        (click)="setTab('inProgress')"
+      >
+        {{ 'pages.myLibrary.tabs.inProgress' | translate }}
+      </button>
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="activeTab() === 'finished'"
+        [class.active]="activeTab() === 'finished'"
+        (click)="setTab('finished')"
+      >
+        {{ 'pages.myLibrary.tabs.finished' | translate }}
+      </button>
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="activeTab() === 'history'"
+        [class.active]="activeTab() === 'history'"
+        (click)="setTab('history')"
+      >
+        {{ 'pages.myLibrary.tabs.history' | translate }}
+      </button>
+    </div>
+
+    <!-- In Progress Tab -->
+    @if (activeTab() === 'inProgress') {
+      <div class="tab-panel" role="tabpanel">
+        @if (activeLoading() && activeItems().length === 0) {
+          <div class="books-grid" aria-hidden="true">
+            @for (item of skeletonItems; track item) {
+              <app-skeleton class="skeleton-card"></app-skeleton>
+            }
+          </div>
+        } @else if (activeError()) {
+          <div class="state-block">
+            <p class="state-message">{{ 'pages.myLibrary.loadError' | translate }}</p>
+            <button type="button" class="btn btn-primary-app" (click)="retry()">
+              {{ 'pages.myLibrary.retry' | translate }}
+            </button>
+          </div>
+        } @else if (activeItems().length > 0) {
+          <div class="books-grid">
+            @for (item of activeItems(); track item.progress._id) {
+              <div class="library-book-card">
+                <app-book-card [book]="item.book!"></app-book-card>
+                <div class="library-progress">
+                  <div class="progress-info">
+                    <span class="progress-percent">{{ getProgressPercent(item) }}%</span>
+                    <span class="progress-label">{{
+                      'pages.myLibrary.inProgress.progress'
+                        | translate
+                          : {
+                              lastPage: item.progress.lastPage,
+                              totalPages: item.book?.totalPages ?? 0,
+                            }
+                    }}</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" [style.width.%]="getProgressPercent(item)"></div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-primary-app continue-btn"
+                  (click)="goToReader(bookIdOf(item.progress), item.progress.lastPage)"
+                >
+                  {{
+                    'pages.myLibrary.inProgress.continueFromPage'
+                      | translate: { page: item.progress.lastPage }
+                  }}
+                </button>
+              </div>
+            }
+          </div>
+          @if (activeHasMore()) {
+            <div class="load-more-wrapper">
+              <button
+                type="button"
+                class="btn btn-primary-app load-more-btn"
+                [disabled]="activeLoading()"
+                (click)="loadMore()"
+              >
+                {{ (activeLoading() ? 'common.loading' : 'pages.myLibrary.loadMore') | translate }}
+              </button>
+            </div>
+          }
+        } @else {
+          <div class="state-block">
+            <h2 class="state-title">{{ 'pages.myLibrary.inProgress.title' | translate }}</h2>
+            <p class="state-message">{{ 'pages.myLibrary.inProgress.empty' | translate }}</p>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Finished Tab -->
+    @if (activeTab() === 'finished') {
+      <div class="tab-panel" role="tabpanel">
+        @if (activeLoading() && activeItems().length === 0) {
+          <div class="books-grid" aria-hidden="true">
+            @for (item of skeletonItems; track item) {
+              <app-skeleton class="skeleton-card"></app-skeleton>
+            }
+          </div>
+        } @else if (activeError()) {
+          <div class="state-block">
+            <p class="state-message">{{ 'pages.myLibrary.loadError' | translate }}</p>
+            <button type="button" class="btn btn-primary-app" (click)="retry()">
+              {{ 'pages.myLibrary.retry' | translate }}
+            </button>
+          </div>
+        } @else if (activeItems().length > 0) {
+          <div class="books-grid">
+            @for (item of activeItems(); track item.progress._id) {
+              <div class="library-book-card finished-card">
+                <app-book-card [book]="item.book!"></app-book-card>
+                <span class="finished-badge">{{ 'pages.bookDetails.finished' | translate }}</span>
+                <button
+                  type="button"
+                  class="btn btn-primary-app read-again-btn"
+                  (click)="goToReader(bookIdOf(item.progress), 1)"
+                >
+                  {{ 'pages.myLibrary.finished.readAgain' | translate }}
+                </button>
+              </div>
+            }
+          </div>
+          @if (activeHasMore()) {
+            <div class="load-more-wrapper">
+              <button
+                type="button"
+                class="btn btn-primary-app load-more-btn"
+                [disabled]="activeLoading()"
+                (click)="loadMore()"
+              >
+                {{ (activeLoading() ? 'common.loading' : 'pages.myLibrary.loadMore') | translate }}
+              </button>
+            </div>
+          }
+        } @else {
+          <div class="state-block">
+            <h2 class="state-title">{{ 'pages.myLibrary.finished.title' | translate }}</h2>
+            <p class="state-message">{{ 'pages.myLibrary.finished.empty' | translate }}</p>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- History Tab -->
+    @if (activeTab() === 'history') {
+      <div class="tab-panel" role="tabpanel">
+        @if (historyLoading() && historyGroups().length === 0) {
+          <div class="skeleton-list" aria-hidden="true">
+            @for (item of skeletonItems; track item) {
+              <app-skeleton class="skeleton-list-item"></app-skeleton>
+            }
+          </div>
+        } @else if (historyError()) {
+          <div class="state-block">
+            <p class="state-message">{{ 'pages.myLibrary.loadError' | translate }}</p>
+            <button type="button" class="btn btn-primary-app" (click)="retry()">
+              {{ 'pages.myLibrary.retry' | translate }}
+            </button>
+          </div>
+        } @else if (historyGroups().length > 0) {
+          <div class="history-list">
+            @for (group of historyGroups(); track group.date) {
+              <div class="history-day">
+                <h3 class="history-day-title">{{ group.date }}</h3>
+                <div class="history-items">
+                  @for (item of group.items; track item._id) {
+                    <div class="history-item">
+                      <div class="history-item-info">
+                        <span class="history-item-title">{{ item.book?.title }}</span>
+                        <span class="history-item-author">{{ item.book?.author?.name }}</span>
+                      </div>
+                      <div class="history-item-stats">
+                        <span>{{ pagesReadText(item.pagesRead) }}</span>
+                        <span>{{ minutesReadText(item.minutes) }}</span>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+          @if (historyHasMore()) {
+            <div class="load-more-wrapper">
+              <button
+                type="button"
+                class="btn btn-primary-app load-more-btn"
+                [disabled]="historyLoading()"
+                (click)="loadMore()"
+              >
+                {{ (historyLoading() ? 'common.loading' : 'pages.myLibrary.loadMore') | translate }}
+              </button>
+            </div>
+          }
+        } @else {
+          <div class="state-block">
+            <h2 class="state-title">{{ 'pages.myLibrary.history.title' | translate }}</h2>
+            <p class="state-message">{{ 'pages.myLibrary.history.empty' | translate }}</p>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>

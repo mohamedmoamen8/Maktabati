@@ -1,0 +1,34 @@
+const yup = require("yup");
+
+const signupSchema = yup.object().shape({
+  name: yup
+    .string()
+    .required("Name is required")
+    .min(3, "Name must be at least 3 characters")
+    .max(30, "Name cannot exceed 30 characters"),
+  email: yup
+    .string()
+    .required("Email is required")
+    .email("Please provide a valid email"),
+  password: yup
+    .string()
+    .required("Password is required")
+    .min(8, "Password must be at least 8 characters"),
+  favoriteCategories: yup.array().of(yup.string()).optional(),
+});
+
+const loginSchema = yup.object().shape({
+  email: yup
+    .string()
+    .required("Email is required")
+    .email("Please provide a valid email"),
+  password: yup
+    .string()
+    .required("Password is required")
+    .min(8, "Password must be at least 8 characters"),
+});
+
+module.exports = {
+  signupSchema,
+  loginSchema,
+};

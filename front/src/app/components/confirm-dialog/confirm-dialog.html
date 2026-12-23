@@ -1,0 +1,14 @@
+<dialog #dialogEl class="confirm-dialog" (cancel)="closeDialog()">
+  <div class="confirm-dialog-content">
+    <h3 class="confirm-dialog-title">{{ title() }}</h3>
+    <p class="confirm-dialog-message">{{ message() }}</p>
+    <div class="confirm-dialog-actions">
+      <button type="button" class="btn btn-outline-secondary" (click)="closeDialog()">
+        {{ cancelLabel() }}
+      </button>
+      <button type="button" class="btn btn-primary-app" (click)="confirm()">
+        {{ confirmLabel() }}
+      </button>
+    </div>
+  </div>
+</dialog>

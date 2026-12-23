@@ -1,0 +1,101 @@
+<section class="manage-books-page">
+  <header class="page-header">
+    <h1>{{ 'pages.manageBooks.title' | translate }}</h1>
+    <div class="toolbar-actions">
+      <a class="btn btn-primary-app" routerLink="/admin/books/new">
+        {{ 'pages.manageBooks.addBook' | translate }}
+      </a>
+      <button type="button" class="btn btn-outline-secondary" (click)="toggleImport()">
+        {{ 'pages.importGutendex.button' | translate }}
+      </button>
+    </div>
+  </header>
+
+  <app-books-table></app-books-table>
+
+  @if (importOpen()) {
+    <section class="import-gutendex-section">
+      <h2>{{ 'pages.importGutendex.title' | translate }}</h2>
+      <div class="import-toolbar">
+        <input
+          class="form-control"
+          type="search"
+          [formControl]="importSearchControl"
+          [placeholder]="'pages.importGutendex.searchPlaceholder' | translate"
+        />
+      </div>
+
+      @if (importError()) {
+        <div class="state-block">
+          <p class="state-message">{{ importError() }}</p>
+        </div>
+      } @else if (
+        importResults().length === 0 && (importSearchControl.value ?? '').trim().length >= 2
+      ) {
+        <div class="state-block">
+          <p class="state-message">{{ 'pages.importGutendex.noResults' | translate }}</p>
+        </div>
+      } @else {
+        <div class="table-scroll">
+          <table class="books-table">
+            <thead>
+              <tr>
+                <th>{{ 'pages.importGutendex.col.cover' | translate }}</th>
+                <th>{{ 'pages.importGutendex.col.title' | translate }}</th>
+                <th>{{ 'pages.importGutendex.col.author' | translate }}</th>
+                <th>{{ 'pages.importGutendex.col.language' | translate }}</th>
+                <th>{{ 'pages.importGutendex.col.actions' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (book of importResults(); track book.id) {
+                <tr>
+                  <td class="col-cover">
+                    @if (book.coverUrl) {
+                      <img [src]="book.coverUrl" class="import-cover" alt="" />
+                    } @else {
+                      <app-book-cover
+                        [coverUrl]="undefined"
+                        [title]="book.title"
+                        [variant]="null"
+                        [width]="56"
+                        radius="6px"
+                      ></app-book-cover>
+                    }
+                  </td>
+                  <td class="col-title">{{ book.title }}</td>
+                  <td class="col-author">{{ book.author }}</td>
+                  <td class="col-language">{{ book.language }}</td>
+                  <td class="col-actions">
+                    @if (book.alreadyImported) {
+                      <button
+                        type="button"
+                        class="btn btn-outline-secondary btn-sm disabled-btn"
+                        disabled
+                      >
+                        {{ 'pages.importGutendex.imported' | translate }}
+                      </button>
+                    } @else {
+                      <button
+                        type="button"
+                        class="btn btn-primary-app btn-sm"
+                        [disabled]="importingId() === book.id"
+                        (click)="onImportBook(book.id)"
+                      >
+                        @if (importingId() === book.id) {
+                          {{ 'pages.importGutendex.importing' | translate }}
+                        } @else {
+                          {{ 'pages.importGutendex.import' | translate }}
+                        }
+                      </button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+</section>

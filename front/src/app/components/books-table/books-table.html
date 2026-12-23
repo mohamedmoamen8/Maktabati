@@ -1,0 +1,199 @@
+<section class="books-table-section" [attr.aria-label]="'pages.manageBooks.search' | translate">
+  <div class="toolbar">
+    <input
+      class="form-control books-search"
+      type="search"
+      [formControl]="searchControl"
+      [attr.aria-label]="'pages.manageBooks.search' | translate"
+      [placeholder]="'pages.manageBooks.searchPlaceholder' | translate"
+    />
+    <div class="filters">
+      <label class="filter-label" for="booksLanguage">
+        {{ 'pages.manageBooks.filterLanguage' | translate }}
+      </label>
+      <select
+        id="booksLanguage"
+        class="form-select filter-select"
+        [value]="filters().language"
+        (change)="onLanguageChange($event)"
+      >
+        <option value="">{{ 'pages.manageBooks.languageAll' | translate }}</option>
+        <option value="ar">{{ 'pages.bookForm.language.ar' | translate }}</option>
+        <option value="en">{{ 'pages.bookForm.language.en' | translate }}</option>
+      </select>
+    </div>
+    <div class="filters">
+      <label class="filter-label" for="booksCategory">
+        {{ 'pages.manageBooks.filterCategory' | translate }}
+      </label>
+      <select
+        id="booksCategory"
+        class="form-select filter-select"
+        [value]="filters().category"
+        (change)="onCategoryChange($event)"
+      >
+        <option value="">{{ 'pages.manageBooks.categoryAll' | translate }}</option>
+        @for (category of categories(); track category._id) {
+          <option [value]="category._id">{{ category.name }}</option>
+        }
+      </select>
+    </div>
+    <label class="no-content-toggle">
+      <input type="checkbox" [checked]="filters().noContent" (change)="onNoContentChange($event)" />
+      {{ 'pages.manageBooks.filterNoContent' | translate }}
+    </label>
+    <div class="filters sort-wrapper">
+      <label class="filter-label" for="booksSort">
+        {{ 'pages.manageBooks.sortLabel' | translate }}
+      </label>
+      <select
+        id="booksSort"
+        class="form-select filter-select"
+        [value]="filters().sort"
+        (change)="onSortChange($event)"
+      >
+        <option value="newest">{{ 'pages.manageBooks.sort.newest' | translate }}</option>
+        <option value="mostRead">{{ 'pages.manageBooks.sort.mostRead' | translate }}</option>
+        <option value="mostViewed">{{ 'pages.manageBooks.sort.mostViewed' | translate }}</option>
+      </select>
+    </div>
+  </div>
+
+  @if (isLoading()) {
+    <div class="table-container" aria-hidden="true">
+      <table class="books-table skeleton-table">
+        <thead>
+          <tr>
+            <th colspan="8"><span class="skeleton-text"></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of skeletonItems; track item) {
+            <tr>
+              <td><app-skeleton class="skeleton-cover"></app-skeleton></td>
+              <td><app-skeleton class="skeleton-text"></app-skeleton></td>
+              <td><app-skeleton class="skeleton-text"></app-skeleton></td>
+              <td><app-skeleton class="skeleton-text"></app-skeleton></td>
+              <td><app-skeleton class="skeleton-text"></app-skeleton></td>
+              <td><app-skeleton class="skeleton-text"></app-skeleton></td>
+              <td><app-skeleton class="skeleton-text"></app-skeleton></td>
+              <td><app-skeleton class="skeleton-text"></app-skeleton></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else if (hasError()) {
+    <div class="state-block">
+      <p class="state-message">{{ 'pages.manageBooks.loadError' | translate }}</p>
+      <button type="button" class="btn btn-primary-app" (click)="onRetry()">
+        {{ 'pages.manageBooks.retry' | translate }}
+      </button>
+    </div>
+  } @else if (books().length === 0) {
+    <div class="state-block">
+      <h2 class="state-title">{{ 'pages.manageBooks.emptyTitle' | translate }}</h2>
+      <p class="state-message">{{ 'pages.manageBooks.emptyMessage' | translate }}</p>
+    </div>
+  } @else {
+    <div class="table-container">
+      <table class="books-table">
+        <thead>
+          <tr>
+            <th>{{ 'pages.manageBooks.col.cover' | translate }}</th>
+            <th>{{ 'pages.manageBooks.col.title' | translate }}</th>
+            <th>{{ 'pages.manageBooks.col.author' | translate }}</th>
+            <th>{{ 'pages.manageBooks.col.language' | translate }}</th>
+            <th>{{ 'pages.manageBooks.col.pages' | translate }}</th>
+            <th>{{ 'pages.manageBooks.col.reads' | translate }}</th>
+            <th>{{ 'pages.manageBooks.col.views' | translate }}</th>
+            <th>{{ 'pages.manageBooks.col.actions' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (book of books(); track book._id) {
+            <tr>
+              <td class="col-cover">
+                <app-book-cover
+                  [coverUrl]="book.coverUrl"
+                  [title]="book.title"
+                  [variant]="null"
+                  [width]="56"
+                  radius="6px"
+                ></app-book-cover>
+              </td>
+              <td class="col-title">{{ book.title }}</td>
+              <td class="col-author">{{ book.author.name }}</td>
+              <td class="col-language">{{ book.language || '-' }}</td>
+              <td class="col-pages">
+                @if ((book.totalPages ?? 0) === 0) {
+                  <span class="badge-no-content">
+                    {{ 'pages.manageBooks.noContent' | translate }}
+                  </span>
+                } @else {
+                  {{ book.totalPages ?? '-' }}
+                }
+              </td>
+              <td class="col-reads">{{ book.readsCount ?? 0 }}</td>
+              <td class="col-views">{{ book.viewsCount ?? 0 }}</td>
+              <td class="col-actions">
+                <a
+                  class="btn btn-outline-secondary btn-sm"
+                  [routerLink]="['/admin/books', book._id, 'edit']"
+                >
+                  {{ 'pages.manageBooks.edit' | translate }}
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary btn-sm delete-btn"
+                  [disabled]="deletingId() === book._id"
+                  (click)="openDelete(book)"
+                >
+                  {{ 'pages.manageBooks.delete' | translate }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <span class="pagination-info">
+        {{ 'pages.manageBooks.pagination.info' | translate: { page: page(), total: totalPages() } }}
+      </span>
+      <div class="pagination-controls">
+        <button
+          type="button"
+          class="btn btn-outline-secondary btn-sm"
+          [disabled]="page() <= 1 || isLoading()"
+          (click)="onPageChange(page() - 1)"
+        >
+          {{ 'common.prev' | translate }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-outline-secondary btn-sm"
+          [disabled]="page() * pageSize() >= total() || isLoading()"
+          (click)="onPageChange(page() + 1)"
+        >
+          {{ 'common.next' | translate }}
+        </button>
+      </div>
+    </div>
+  }
+
+  <app-confirm-dialog
+    [open]="confirmOpen()"
+    [title]="'pages.manageBooks.confirmDelete.title' | translate"
+    [message]="
+      deleteTarget()
+        ? ('pages.manageBooks.confirmDelete.message' | translate: { title: deleteTarget()!.title })
+        : ''
+    "
+    [confirmLabel]="'pages.manageBooks.confirmDelete.confirm' | translate"
+    [cancelLabel]="'pages.manageBooks.confirmDelete.cancel' | translate"
+    (confirmed)="onConfirmDelete()"
+    (cancelled)="confirmOpen.set(false)"
+  ></app-confirm-dialog>
+</section>

@@ -1,0 +1,73 @@
+<section class="admin-dashboard">
+  <header class="dashboard-header">
+    <h1>{{ 'pages.admin.title' | translate }}</h1>
+    <p class="dashboard-subtitle">{{ 'pages.admin.subtitle' | translate }}</p>
+  </header>
+
+  @if (isLoading()) {
+    <div class="skeleton-grid" aria-hidden="true">
+      @for (item of [1, 2, 3, 4, 5]; track item) {
+        <app-skeleton class="skeleton-card"></app-skeleton>
+      }
+    </div>
+  } @else if (hasError()) {
+    <div class="state-block">
+      <p class="state-message">{{ 'pages.admin.loadError' | translate }}</p>
+      <button type="button" class="btn btn-primary-app" (click)="reload()">
+        {{ 'pages.admin.retry' | translate }}
+      </button>
+    </div>
+  } @else {
+    <app-stats-card
+      [items]="[
+        { icon: '📚', label: ('pages.admin.books' | translate), value: stats()?.books ?? 0 },
+        { icon: '👥', label: ('pages.admin.users' | translate), value: stats()?.users ?? 0 },
+        { icon: '📄', label: ('pages.admin.pages' | translate), value: stats()?.pages ?? 0 },
+        {
+          icon: '📖',
+          label: ('pages.admin.totalReads' | translate),
+          value: stats()?.totalReads ?? 0,
+        },
+        {
+          icon: '👁️',
+          label: ('pages.admin.totalViews' | translate),
+          value: stats()?.totalViews ?? 0,
+        },
+      ]"
+    ></app-stats-card>
+
+    <div class="quick-actions">
+      <h2 class="quick-actions-title">{{ 'pages.admin.quickActions' | translate }}</h2>
+      <div class="quick-actions-grid">
+        <a class="quick-action-card" routerLink="/admin/books/new">
+          <span class="quick-action-icon">➕</span>
+          <span class="quick-action-title">{{ 'pages.admin.actionAddBook' | translate }}</span>
+        </a>
+        <a
+          class="quick-action-card"
+          [routerLink]="['/admin/books']"
+          [queryParams]="{ import: 'open' }"
+        >
+          <span class="quick-action-icon">🔍</span>
+          <span class="quick-action-title">{{ 'pages.admin.actionImport' | translate }}</span>
+        </a>
+        <a class="quick-action-card" routerLink="/admin/books">
+          <span class="quick-action-icon">📚</span>
+          <span class="quick-action-title">{{ 'pages.admin.actionManageBooks' | translate }}</span>
+        </a>
+      </div>
+    </div>
+  }
+
+  <div class="dashboard-body">
+    <section class="dashboard-main">
+      <h2 class="find-title">{{ 'pages.admin.findTitle' | translate }}</h2>
+      <app-books-table></app-books-table>
+    </section>
+    @if (!isLoading() && !hasError()) {
+      <aside class="dashboard-side">
+        <app-most-read-books [books]="mostRead()"></app-most-read-books>
+      </aside>
+    }
+  </div>
+</section>

@@ -1,0 +1,138 @@
+<header class="makers-navbar sticky-top">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand brand" routerLink="/">
+        <img src="assets/logo/logo-mark.svg" alt="" class="brand-logo" />
+        @if (languageService.lang() === 'ar') {
+          <span class="brand-name-ar">{{ 'brand.nameAr' | translate }}</span>
+        } @else {
+          <span class="brand-name-en">{{ 'brand.nameEn' | translate }}</span>
+        }
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNav"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        [attr.aria-label]="'nav.home' | translate"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+            >
+              {{ 'nav.home' | translate }}
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/catalog"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+            >
+              {{ 'nav.categories' | translate }}
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/my-library"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+            >
+              {{ 'nav.myLibrary' | translate }}
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/report"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+            >
+              {{ 'nav.report' | translate }}
+            </a>
+          </li>
+          @if (authService.isAdmin()) {
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                routerLink="/admin"
+                routerLinkActive="active"
+                ariaCurrentWhenActive="page"
+              >
+                {{ 'nav.admin' | translate }}
+              </a>
+            </li>
+          }
+        </ul>
+
+        <form
+          class="d-flex search-form ms-auto"
+          role="search"
+          (submit)="$event.preventDefault(); onSearch(searchInput.value)"
+        >
+          <input
+            #searchInput
+            class="form-control"
+            type="search"
+            [attr.aria-label]="'nav.search' | translate"
+            [placeholder]="'nav.searchPlaceholder' | translate"
+          />
+          <button class="btn btn-outline-secondary" type="submit">
+            {{ 'nav.search' | translate }}
+          </button>
+        </form>
+
+        <div class="nav-end">
+          <app-language-switcher></app-language-switcher>
+          @if (authService.isLogged()) {
+            <div class="dropdown">
+              <button
+                type="button"
+                class="avatar-btn dropdown-toggle"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                [attr.aria-label]="'nav.profile' | translate"
+              >
+                <span class="avatar-initial" aria-hidden="true">{{ userInitial() }}</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <a class="dropdown-item" routerLink="/my-library">
+                    {{ 'nav.myLibrary' | translate }}
+                  </a>
+                </li>
+                <li>
+                  <button type="button" class="dropdown-item" (click)="onLogout()">
+                    {{ 'auth.logout' | translate }}
+                  </button>
+                </li>
+              </ul>
+            </div>
+          } @else {
+            <div class="auth-links">
+              <a class="btn btn-outline-secondary auth-link-btn" routerLink="/login">
+                {{ 'auth.login' | translate }}
+              </a>
+              <a class="btn btn-primary-app auth-link-btn" routerLink="/signup">
+                {{ 'auth.signup' | translate }}
+              </a>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,28 @@
+<div class="most-read-section">
+  <h3 class="section-title">{{ 'pages.admin.mostRead' | translate }}</h3>
+
+  @if (hasBooks()) {
+    <div class="most-read-list">
+      @for (book of books(); track book.id) {
+        <div class="most-read-item">
+          <span class="rank-badge">{{ book.rank }}</span>
+          <app-book-cover
+            [coverUrl]="book.coverUrl"
+            [title]="book.title"
+            [variant]="null"
+            [width]="48"
+            radius="8px"
+          ></app-book-cover>
+          <div class="book-info">
+            <span class="book-title">{{ book.title }}</span>
+            <span class="book-reads">{{
+              'pages.admin.reads' | translate: { count: book.reads }
+            }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">{{ 'pages.admin.noMostRead' | translate }}</div>
+  }
+</div>

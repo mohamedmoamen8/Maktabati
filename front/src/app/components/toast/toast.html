@@ -1,0 +1,13 @@
+<div class="toast-stack" aria-live="polite">
+  @for (toast of toastService.toasts(); track toast.id) {
+    <div class="alert alert-danger toast-item shadow" role="alert">
+      <span>{{ toast.message }}</span>
+      <button
+        type="button"
+        class="btn-close"
+        [attr.aria-label]="'common.close' | translate"
+        (click)="toastService.dismiss(toast.id)"
+      ></button>
+    </div>
+  }
+</div>

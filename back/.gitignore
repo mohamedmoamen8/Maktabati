@@ -1,0 +1,11 @@
+node_modules
+backups
+.env
+.env.local
+dist
+.angular
+*.log
+Thumbs.db
+.vscode/
+.design-assets/
+design-assets.zip

@@ -1,0 +1,46 @@
+.skeleton-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.skeleton-cover {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background: #e9e1d2;
+  animation: skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+.skeleton-body {
+  padding: 1rem;
+}
+
+.skeleton-bar {
+  height: 0.875rem;
+  border-radius: 999px;
+  background: #e9e1d2;
+  animation: skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+.skeleton-bar-short {
+  width: 60%;
+  margin-top: 0.5rem;
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-cover,
+  .skeleton-bar {
+    animation: none;
+  }
+}

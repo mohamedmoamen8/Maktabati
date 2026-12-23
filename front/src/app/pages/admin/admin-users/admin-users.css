@@ -1,0 +1,78 @@
+.admin-page {
+  padding: 1rem;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.page-header h1 {
+  margin: 0;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.books-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.books-table th,
+.books-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.own-row {
+  background-color: #f8f9fa;
+}
+
+.col-actions {
+  white-space: nowrap;
+}
+
+.role-btn {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.loading-inline {
+  font-size: 0.875rem;
+  color: #6c757d;
+}
+
+.badge-own {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  background: #e9ecef;
+  color: #495057;
+  border-radius: 0.25rem;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.state-block {
+  padding: 2rem;
+  text-align: center;
+}
+
+.state-message {
+  margin-bottom: 1rem;
+}

@@ -1,0 +1,22 @@
+<article class="book-card">
+  <a class="book-card-link" [routerLink]="['/books', book()._id]">
+    @if (rank() !== undefined) {
+      <span class="rank-badge" aria-hidden="true">{{ rank() }}</span>
+    }
+    <app-book-cover
+      [coverUrl]="book().coverUrl"
+      [title]="book().title"
+      [variant]="variant()"
+    ></app-book-cover>
+    <span class="book-card-body">
+      <span class="book-title">{{ book().title }}</span>
+      <span class="book-author">{{ book().author?.name }}</span>
+    </span>
+  </a>
+  @if (isAdmin()) {
+    <a class="card-edit-btn" [routerLink]="editLink()">
+      <span class="card-edit-icon" aria-hidden="true">✎</span>
+      <span class="visually-hidden">{{ 'pages.bookDetails.editBook' | translate }}</span>
+    </a>
+  }
+</article>

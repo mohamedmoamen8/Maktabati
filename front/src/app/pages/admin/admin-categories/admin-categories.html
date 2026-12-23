@@ -1,0 +1,113 @@
+<section class="admin-page">
+  <header class="page-header">
+    <h1>{{ 'pages.categories.title' | translate }}</h1>
+  </header>
+
+  @if (isLoading()) {
+    <div class="state-block">
+      <p class="state-message">{{ 'common.loading' | translate }}</p>
+    </div>
+  } @else if (hasError()) {
+    <div class="state-block">
+      <p class="state-message">{{ 'pages.categories.loadError' | translate }}</p>
+      <button type="button" class="btn btn-primary-app" (click)="onRetry()">
+        {{ 'common.retry' | translate }}
+      </button>
+    </div>
+  } @else {
+    <div class="table-container">
+      <table class="books-table">
+        <thead>
+          <tr>
+            <th>{{ 'pages.categories.col.name' | translate }}</th>
+            <th>{{ 'pages.categories.col.actions' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (category of categories(); track trackById) {
+            <tr>
+              <td class="col-name">
+                @if (editingId() === category._id) {
+                  <input
+                    class="form-control"
+                    [formControl]="getEditControl(category._id)"
+                    (keydown.enter)="onEditSave(category._id)"
+                    (keydown.escape)="onEditCancel(category._id)"
+                  />
+                } @else {
+                  {{ category.name }}
+                }
+              </td>
+              <td class="col-actions">
+                @if (editingId() === category._id) {
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary btn-sm"
+                    (click)="onEditSave(category._id)"
+                    [disabled]="savingId() === category._id"
+                  >
+                    {{ 'common.save' | translate }}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary btn-sm"
+                    (click)="onEditCancel(category._id)"
+                  >
+                    {{ 'common.cancel' | translate }}
+                  </button>
+                } @else {
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary btn-sm edit-btn"
+                    (click)="onEditStart(category._id)"
+                  >
+                    {{ 'pages.categories.edit' | translate }}
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary btn-sm delete-btn"
+                    [disabled]="deletingId() === category._id"
+                    (click)="openDelete(category)"
+                  >
+                    {{ 'pages.categories.delete' | translate }}
+                  </button>
+                }
+              </td>
+            </tr>
+          }
+          @if (categories().length === 0) {
+            <tr>
+              <td colspan="2">{{ 'pages.categories.empty' | translate }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="add-row">
+      <input
+        class="form-control"
+        [formControl]="addControl"
+        [placeholder]="'pages.categories.addPlaceholder' | translate"
+        (keydown.enter)="onAddKeyDown($event)"
+      />
+      <button type="button" class="btn btn-primary-app" (click)="onAddCategory()">
+        {{ 'pages.categories.add' | translate }}
+      </button>
+    </div>
+
+    <app-confirm-dialog
+      [open]="confirmOpen()"
+      [title]="'pages.categories.confirmDelete.title' | translate"
+      [message]="
+        deleteTarget()
+          ? ('pages.categories.confirmDelete.message' | translate: { name: deleteTarget()!.name })
+          : ''
+      "
+      [confirmLabel]="'pages.categories.confirmDelete.confirm' | translate"
+      [cancelLabel]="'pages.categories.confirmDelete.cancel' | translate"
+      (confirmed)="onConfirmDelete()"
+      (cancelled)="confirmOpen.set(false)"
+    ></app-confirm-dialog>
+  }
+</section>

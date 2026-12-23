@@ -1,0 +1,151 @@
+<section class="report-page">
+  <div class="container">
+    <h1>{{ 'pages.report.title' | translate }}</h1>
+    <p class="report-description">{{ 'pages.report.description' | translate }}</p>
+
+    <!-- Month Selector -->
+    <div class="report-toolbar">
+      <label class="report-month-label" for="reportMonth">
+        {{ 'pages.report.monthSelector' | translate }}
+      </label>
+      <select
+        id="reportMonth"
+        class="form-select report-month-select"
+        [value]="month()"
+        (change)="onMonthSelect($event)"
+      >
+        @for (month of availableMonths(); track month) {
+          <option [value]="month">{{ month }}</option>
+        }
+      </select>
+    </div>
+
+    @if (isLoading()) {
+      <div class="report-skeleton" aria-hidden="true">
+        <app-skeleton class="skeleton-wide"></app-skeleton>
+        <app-skeleton class="skeleton-wide"></app-skeleton>
+        @for (item of skeletonItems; track item) {
+          <app-skeleton class="skeleton-book"></app-skeleton>
+        }
+      </div>
+    } @else if (isReportError()) {
+      <div class="state-block">
+        <p class="state-message">{{ 'pages.report.error' | translate }}</p>
+        <button type="button" class="btn btn-primary-app" (click)="reloadReport()">
+          {{ 'pages.report.retry' | translate }}
+        </button>
+      </div>
+    } @else if (isUnlock()) {
+      <div class="state-block info-block">
+        <p class="state-message">{{ unlockMessage() | translate }}</p>
+      </div>
+    } @else if (report()) {
+      @if (isInProgress()) {
+        <div class="state-block info-block">
+          <p class="state-message">{{ 'pages.report.inProgress' | translate }}</p>
+        </div>
+      } @else if (isNotEnoughData()) {
+        <div class="state-block info-block">
+          <p class="state-message">{{ 'pages.report.unlock' | translate }}</p>
+        </div>
+      } @else {
+        <!-- Matched Author -->
+        @if (matchedAuthorSafe().author.name) {
+          <div class="report-card matched-author-card">
+            <h2 class="report-section-title">{{ 'pages.report.matchedAuthor' | translate }}</h2>
+            <div class="author-card">
+              <div class="author-avatar">
+                @if (matchedAuthorSafe().author.imageUrl) {
+                  <img
+                    [src]="matchedAuthorSafe().author.imageUrl"
+                    [alt]="matchedAuthorSafe().author.name"
+                  />
+                } @else {
+                  <span class="avatar-initials">{{
+                    getInitials(matchedAuthorSafe().author.name)
+                  }}</span>
+                }
+              </div>
+              <div class="author-info">
+                <h3 class="author-name">{{ matchedAuthorSafe().author.name }}</h3>
+                <span class="author-similarity">
+                  {{ getSimilarityPercent(matchedAuthorSafe().similarity) }}%
+                </span>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Reader Title -->
+        @if (report()!.readerTitle) {
+          <div class="report-card reader-title-card">
+            <h2 class="report-section-title">{{ 'pages.report.readerTitle' | translate }}</h2>
+            <div class="reader-title-badge">{{ report()!.readerTitle }}</div>
+          </div>
+        }
+
+        <!-- Stats -->
+        <div class="report-card stats-card">
+          <h2 class="report-section-title">{{ 'pages.myLibrary.tabs.inProgress' | translate }}</h2>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value">{{ report()!.stats.pagesRead }}</span>
+              <span class="stat-label">{{ 'pages.report.stats.pagesRead' | translate }}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">{{ report()!.stats.minutes }}</span>
+              <span class="stat-label">{{ 'pages.report.stats.minutesRead' | translate }}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">{{ report()!.stats.booksStarted }}</span>
+              <span class="stat-label">{{ 'pages.report.stats.booksStarted' | translate }}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">{{ report()!.stats.booksFinished }}</span>
+              <span class="stat-label">{{ 'pages.report.stats.booksFinished' | translate }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Categories -->
+        <div class="report-card categories-card">
+          <h2 class="report-section-title">{{ 'pages.report.topCategories' | translate }}</h2>
+          <div class="category-bars">
+            @for (cat of report()!.topCategories; track cat.category._id) {
+              <div class="category-bar">
+                <span class="category-name">{{ cat.category.name }}</span>
+                <div class="category-bar-track">
+                  <div
+                    class="category-bar-fill"
+                    [style.width.%]="getCategoryPercent(cat.weight)"
+                  ></div>
+                </div>
+                <span class="category-percent">{{ getCategoryPercent(cat.weight) }}%</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Recommended Books -->
+        <div class="report-card recommendations-card">
+          <h2 class="report-section-title">{{ 'pages.report.recommendedBooks' | translate }}</h2>
+          @if (report()!.recommendations.length > 0) {
+            <div class="books-grid">
+              @for (book of report()!.recommendations; track book._id) {
+                <app-book-card [book]="book"></app-book-card>
+              }
+            </div>
+          } @else {
+            <div class="state-block compact">
+              <p class="state-message">{{ 'pages.report.empty' | translate }}</p>
+            </div>
+          }
+        </div>
+      }
+    } @else {
+      <div class="state-block">
+        <p class="state-message">{{ 'pages.report.empty' | translate }}</p>
+      </div>
+    }
+  </div>
+</section>

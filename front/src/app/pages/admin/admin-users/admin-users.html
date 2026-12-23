@@ -1,0 +1,114 @@
+<section class="admin-page">
+  <header class="page-header">
+    <h1>{{ 'pages.users.title' | translate }}</h1>
+  </header>
+
+  @if (isLoading()) {
+    <div class="state-block">
+      <p class="state-message">{{ 'common.loading' | translate }}</p>
+    </div>
+  } @else if (hasError()) {
+    <div class="state-block">
+      <p class="state-message">{{ 'pages.users.loadError' | translate }}</p>
+      <button type="button" class="btn btn-primary-app" (click)="onRetry()">
+        {{ 'common.retry' | translate }}
+      </button>
+    </div>
+  } @else {
+    <div class="table-container">
+      <table class="books-table">
+        <thead>
+          <tr>
+            <th>{{ 'pages.users.col.name' | translate }}</th>
+            <th>{{ 'pages.users.col.email' | translate }}</th>
+            <th>{{ 'pages.users.col.role' | translate }}</th>
+            <th>{{ 'pages.users.col.actions' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of users(); track trackById) {
+            <tr [class.own-row]="isOwnRow(user._id)">
+              <td class="col-name">{{ user.name }}</td>
+              <td class="col-email">{{ user.email }}</td>
+              <td class="col-role">
+                @if (roleSelectOpen() === user._id && changingRoleId() !== user._id) {
+                  <select
+                    class="form-select form-select-sm"
+                    [value]="user.role"
+                    (change)="onRoleSelectFromEvent(user, $event)"
+                  >
+                    <option value="user">{{ roleLabel('user') }}</option>
+                    <option value="admin">{{ roleLabel('admin') }}</option>
+                  </select>
+                } @else {
+                  {{ roleLabel(user.role) }}
+                }
+              </td>
+              <td class="col-actions">
+                @if (isOwnRow(user._id)) {
+                  <span class="badge badge-own">{{ 'pages.users.own' | translate }}</span>
+                } @else if (changingRoleId() === user._id) {
+                  <span class="loading-inline">{{ 'common.loading' | translate }}</span>
+                } @else {
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary btn-sm role-btn"
+                    (click)="toggleRoleSelect(user._id)"
+                  >
+                    {{ 'pages.users.changeRole' | translate }}
+                  </button>
+                }
+              </td>
+            </tr>
+          }
+          @if (users().length === 0) {
+            <tr>
+              <td colspan="4">{{ 'pages.users.empty' | translate }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <span class="pagination-info">
+        {{
+          'pages.users.pagination.info'
+            | translate: { page: page(), total: Math.ceil(total() / PAGE_SIZE) || 1 }
+        }}
+      </span>
+      <div class="pagination-controls">
+        <button
+          type="button"
+          class="btn btn-outline-secondary btn-sm"
+          [disabled]="page() <= 1 || isLoading()"
+          (click)="onPageChange(page() - 1)"
+        >
+          {{ 'common.prev' | translate }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-outline-secondary btn-sm"
+          [disabled]="page() * PAGE_SIZE >= total() || isLoading()"
+          (click)="onPageChange(page() + 1)"
+        >
+          {{ 'common.next' | translate }}
+        </button>
+      </div>
+    </div>
+
+    <app-confirm-dialog
+      [open]="promoteConfirmOpen()"
+      [title]="'pages.users.promoteConfirm.title' | translate"
+      [message]="
+        promoteTarget()
+          ? ('pages.users.promoteConfirm.message' | translate: { name: promoteTarget()!.name })
+          : ''
+      "
+      [confirmLabel]="'pages.users.promoteConfirm.confirm' | translate"
+      [cancelLabel]="'pages.users.promoteConfirm.cancel' | translate"
+      (confirmed)="confirmPromote()"
+      (cancelled)="promoteConfirmOpen.set(false)"
+    ></app-confirm-dialog>
+  }
+</section>
