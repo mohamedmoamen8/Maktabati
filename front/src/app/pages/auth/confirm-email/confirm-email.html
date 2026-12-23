@@ -1,0 +1,94 @@
+<section class="auth-page">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-5">
+        <div class="card auth-card">
+          <div class="card-body">
+            <h1 class="auth-title">{{ 'pages.confirmEmail.title' | translate }}</h1>
+
+            <p class="text-center mb-4">
+              {{ 'pages.confirmEmail.description' | translate }}
+            </p>
+
+            <form (submit)="onSubmit($event)" novalidate>
+              <div class="mb-3">
+                <label for="confirm-email" class="form-label">
+                  {{ 'auth.email' | translate }}
+                </label>
+                <input
+                  id="confirm-email"
+                  type="email"
+                  class="form-control"
+                  autocomplete="email"
+                  [formField]="form.email"
+                  [class.is-invalid]="showError(form.email)"
+                />
+                @if (showError(form.email)) {
+                  <div class="invalid-feedback d-block">{{ fieldError(form.email) }}</div>
+                }
+              </div>
+
+              <div class="mb-3">
+                <label for="confirm-code" class="form-label">
+                  {{ 'pages.confirmEmail.code' | translate }}
+                </label>
+                <input
+                  id="confirm-code"
+                  type="text"
+                  inputmode="numeric"
+                  class="form-control code-input text-center"
+                  autocomplete="one-time-code"
+                  [formField]="form.code"
+                  [class.is-invalid]="showError(form.code)"
+                />
+                @if (showError(form.code)) {
+                  <div class="invalid-feedback d-block">{{ fieldError(form.code) }}</div>
+                }
+              </div>
+
+              @if (apiErrorText()) {
+                <div class="alert alert-danger" role="alert">
+                  {{ apiErrorText() }}
+                </div>
+              }
+              @if (resendMessage()) {
+                <div class="alert alert-success" role="alert">
+                  {{ resendMessage() }}
+                </div>
+              }
+
+              <button
+                type="submit"
+                class="btn btn-primary-app w-100"
+                [disabled]="submitting() || form().invalid()"
+              >
+                @if (submitting()) {
+                  {{ 'pages.confirmEmail.verifying' | translate }}
+                } @else {
+                  {{ 'pages.confirmEmail.verify' | translate }}
+                }
+              </button>
+            </form>
+
+            <button
+              type="button"
+              class="btn btn-link w-100 mt-2"
+              (click)="resend()"
+              [disabled]="resending()"
+            >
+              @if (resending()) {
+                {{ 'pages.confirmEmail.resending' | translate }}
+              } @else {
+                {{ 'pages.confirmEmail.resend' | translate }}
+              }
+            </button>
+
+            <p class="auth-switch">
+              <a routerLink="/signup">{{ 'pages.confirmEmail.backToSignup' | translate }}</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

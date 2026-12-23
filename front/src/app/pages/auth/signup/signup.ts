@@ -109,11 +109,14 @@ export class Signup {
     const { name: nameValue, email: emailValue, password: passwordValue } = this.model();
     try {
       await this.authService.signup({
-        name: nameValue,
-        email: emailValue,
+        name: nameValue.trim(),
+        email: emailValue.trim(),
         password: passwordValue,
       });
-      await this.router.navigateByUrl('/');
+      sessionStorage.setItem('maktabati-pending-email', emailValue.trim());
+      await this.router.navigateByUrl(
+        `/confirm-email?email=${encodeURIComponent(emailValue.trim())}`,
+      );
     } catch (error) {
       const httpError = error as HttpErrorResponse;
       if (httpError.status === 409) {

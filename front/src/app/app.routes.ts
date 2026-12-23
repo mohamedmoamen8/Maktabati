@@ -43,6 +43,12 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/auth/signup/signup').then((m) => m.Signup),
       },
       {
+        path: 'confirm-email',
+        canActivate: [guestGuard],
+        loadComponent: () =>
+          import('./pages/auth/confirm-email/confirm-email').then((m) => m.ConfirmEmail),
+      },
+      {
         path: 'forgot-password',
         loadComponent: () => import('./pages/auth/forgot-password/forgot-password').then((m) => m.ForgotPassword),
       },

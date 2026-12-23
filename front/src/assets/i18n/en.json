@@ -183,6 +183,18 @@
       "title": "Sign up",
       "description": "Sign up form is coming in Step 2."
     },
+    "confirmEmail": {
+      "title": "Confirm your email",
+      "description": "We sent a 6-digit code to your email. Enter it below to confirm your account.",
+      "code": "Confirmation code",
+      "codeDigits": "Code must be 6 digits",
+      "verify": "Verify email",
+      "verifying": "Verifying…",
+      "resend": "Didn't get the code? Resend",
+      "resending": "Sending…",
+      "resendSuccess": "If the account exists, a new code has been sent.",
+      "backToSignup": "Didn't create an account? Sign up"
+    },
     "myLibrary": {
       "title": "My Library",
       "description": "Your books will appear here.",

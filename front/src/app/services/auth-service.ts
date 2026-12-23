@@ -47,10 +47,32 @@ export class AuthService {
     this.removeToken();
   }
 
-  async signup(payload: SignupRequest): Promise<AuthResponse> {
-    const response = await firstValueFrom(this.http.post<AuthResponse>(authUrl('signup'), payload));
+  async signup(payload: SignupRequest): Promise<{ message: string }> {
+    const response = await firstValueFrom(
+      this.http.post<{ success: boolean; data: { message: string } }>(
+        authUrl('signup'),
+        payload,
+      ),
+    );
+    return response.data;
+  }
+
+  async confirmEmail(email: string, code: string): Promise<AuthResponse> {
+    const response = await firstValueFrom(
+      this.http.post<AuthResponse>(authUrl('confirm-email'), { email, code }),
+    );
     this.saveToken(response.token, response.data);
     return response;
+  }
+
+  async resendVerification(email: string): Promise<{ message: string }> {
+    const response = await firstValueFrom(
+      this.http.post<{ success: boolean; data: { message: string } }>(
+        authUrl('resend-verification'),
+        { email },
+      ),
+    );
+    return response.data;
   }
 
   async login(payload: LoginRequest): Promise<AuthResponse> {
