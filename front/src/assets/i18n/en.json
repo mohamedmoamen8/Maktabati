@@ -17,6 +17,8 @@
     "books": "Books",
     "addBook": "Add Book",
     "importGutendex": "Import from Gutenberg",
+    "authors": "Authors",
+    "users": "Users",
     "backToSite": "Back to site"
   },
   "common": {
