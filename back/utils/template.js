@@ -38,7 +38,7 @@ const template = (code, name, subject) => {
 </head>
 <body class="bg" style="margin:0;padding:0;background:#FAF6EF;">
   <div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:#FAF6EF;">
-    Your verification code is ${codeHtml}. It expires in 10 minutes.
+    Your link or code is ${codeHtml}. It expires in 10 minutes.
   </div>
 
   <table role="presentation" class="bg" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FAF6EF;">
@@ -62,7 +62,7 @@ const template = (code, name, subject) => {
                     <h1 class="heading" style="margin:0 0 20px;font-size:26px;line-height:34px;font-weight:700;letter-spacing:-0.4px;color:#2B2118;">${escapeHtml(subject)}</h1>
 
                     <p class="text" style="margin:0 0 16px;font-size:16px;line-height:26px;color:#6B5A4A;">Hi ${escapeHtml(name)},</p>
-                    <p class="text" style="margin:0 0 24px;font-size:16px;line-height:26px;color:#6B5A4A;">Enter the code below to continue. It expires in 10 minutes.</p>
+                    <p class="text" style="margin:0 0 24px;font-size:16px;line-height:26px;color:#6B5A4A;">Use the link or code below to continue. It expires in 10 minutes.</p>
 
                     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;">
                       <tr>

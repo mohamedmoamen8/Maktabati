@@ -86,7 +86,9 @@ class AuthService {
       );
     } catch (error) {
       console.error("Failed to send reset email:", error.message);
-      console.log(`[dev] Password reset link for ${user.email}: ${resetUrl}`);
+      if (process.env.ENVIRONMENT !== "production") {
+        console.log(`[dev] Password reset link for ${user.email}: ${resetUrl}`);
+      }
     }
 
     return { message };
