@@ -2,6 +2,8 @@
 
 Bilingual (Arabic / English) online book reading app. Readers browse a catalogue, read books in a themed reader with progress tracking and bookmarks, and get a monthly reading report with the author closest to their taste. Admins manage books, categories, authors and users from a separate admin area.
 
+Built on the MEAN stack (MongoDB, Express, Angular, Node.js) as my NTI final project.
+
 **Live demo:** https://maktabati20.vercel.app/
 
 Reading a book needs an account: sign up on the demo and confirm the code sent to your email.
