@@ -29,6 +29,7 @@
               class="nav-link"
               routerLink="/"
               routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }"
               ariaCurrentWhenActive="page"
             >
               {{ 'nav.home' | translate }}
