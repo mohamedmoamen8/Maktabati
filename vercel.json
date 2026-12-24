@@ -33,6 +33,13 @@
       "destination": {
         "service": "front"
       }
-    }
+    },{
+        "back": {
+            "root": "back/",
+            "framework": "express",
+            "entrypoint": "server.js",
+            "installCommand": "npm install --legacy-peer-deps"
+        }
+        }
   ]
 }
