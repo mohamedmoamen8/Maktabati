@@ -9,10 +9,11 @@ interface AdminLink {
   labelKey: string;
   icon: string;
   queryParams?: Record<string, string>;
+  exact?: boolean;
 }
 
 const adminLinks: AdminLink[] = [
-  { id: 'dashboard', path: '/admin', labelKey: 'nav.dashboard', icon: '📊' },
+  { id: 'dashboard', path: '/admin', labelKey: 'nav.dashboard', icon: '📊', exact: true },
   { id: 'books', path: '/admin/books', labelKey: 'nav.books', icon: '📚' },
   { id: 'addBook', path: '/admin/books/new', labelKey: 'nav.addBook', icon: '➕' },
   { id: 'importGutendex', path: '/admin/books', labelKey: 'nav.importGutendex', icon: '🔍', queryParams: { import: 'open' } },
