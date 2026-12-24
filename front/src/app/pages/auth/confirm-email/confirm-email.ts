@@ -5,6 +5,7 @@ import {
   form,
   maxLength,
   minLength,
+  readonly,
   required,
   email,
   validate,
@@ -44,6 +45,7 @@ export class ConfirmEmail {
   readonly form = form(this.model, (confirm) => {
     required(confirm.email);
     email(confirm.email);
+    readonly(confirm.email);
     required(confirm.code);
     minLength(confirm.code, 6);
     maxLength(confirm.code, 6);
