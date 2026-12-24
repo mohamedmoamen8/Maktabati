@@ -13,6 +13,7 @@
             [routerLink]="link.path"
             [queryParams]="link.queryParams ?? null"
             routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: link.exact ?? false }"
             [attr.aria-label]="link.labelKey | translate"
           >
             <span class="link-icon">{{ link.icon }}</span>
