@@ -33,7 +33,28 @@ body {
   padding: 2.5rem 0;
 }
 
-.btn-primary-app {
+/*
+ * The Arabic build appends bootstrap.rtl.min.css after this file, so any plain
+ * `.btn-primary-app` rule loses the cascade to Bootstrap's `.btn` and the button
+ * falls back to transparent background and dark text. Two class selectors keep
+ * this rule ahead of `.btn` whatever the order, and the --bs-btn-* variables
+ * are what Bootstrap itself paints from, so hover, active and disabled states
+ * stay on brand in both directions.
+ */
+.btn.btn-primary-app {
+  --bs-btn-bg: var(--primary);
+  --bs-btn-border-color: var(--primary);
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-bg: var(--primary);
+  --bs-btn-hover-border-color: var(--primary);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-bg: var(--primary);
+  --bs-btn-active-border-color: var(--primary);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-disabled-bg: var(--primary);
+  --bs-btn-disabled-border-color: var(--primary);
+  --bs-btn-disabled-color: #ffffff;
+  --bs-btn-border-radius: 12px;
   background: var(--primary);
   border: 1px solid var(--primary);
   border-radius: 12px;
@@ -42,14 +63,14 @@ body {
   font-weight: 700;
 }
 
-.btn-primary-app:hover:not(:disabled) {
+.btn.btn-primary-app:hover:not(:disabled) {
   background: var(--primary);
   border-color: var(--primary);
   color: #ffffff;
   filter: brightness(1.12);
 }
 
-.btn-primary-app:disabled {
+.btn.btn-primary-app:disabled {
   background: var(--primary);
   border-color: var(--primary);
   color: #ffffff;
