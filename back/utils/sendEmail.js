@@ -18,7 +18,10 @@ const sendEmail = async (to, subject, name, code) => {
   }
   try {
     const info = await transporter.sendMail({
-      from: process.env.USER_EMAIL,
+      from: {
+        name: process.env.MAIL_FROM_NAME || "Maktabati",
+        address: process.env.USER_EMAIL,
+      },
       to,
       subject,
       html: template(code, name, subject),
