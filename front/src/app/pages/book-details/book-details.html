@@ -41,11 +41,12 @@
 } @else if (book(); as b) {
   <section class="book-details-page">
     <div class="book-details-container">
-      <div class="cover-section" [style]="coverStyle()">
+      <div class="cover-section">
         <app-book-cover
           [coverUrl]="b.coverUrl"
           [title]="b.title"
-          [width]="320"
+          [author]="b.author?.name ?? null"
+          [themeColor]="b.themeColor ?? null"
           [radius]="'16px'"
         ></app-book-cover>
       </div>
