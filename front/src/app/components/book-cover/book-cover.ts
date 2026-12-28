@@ -7,11 +7,14 @@ function normalizeHex(value: string): string | null {
   const hex = value.trim();
   if (!HEX_COLOR.test(hex)) return null;
   if (hex.length === 4) {
-    return '#' + hex
-      .slice(1)
-      .split('')
-      .map((char) => char + char)
-      .join('');
+    return (
+      '#' +
+      hex
+        .slice(1)
+        .split('')
+        .map((char) => char + char)
+        .join('')
+    );
   }
   return hex.toLowerCase();
 }
@@ -58,6 +61,8 @@ export class BookCover {
     const theme = this.themeColor();
     const tint = theme ? normalizeHex(theme) : null;
     if (!tint) return null;
-    return { background: `linear-gradient(160deg, ${shade(tint, 0.25)} 0%, ${shade(tint, 0.62)} 100%)` };
+    return {
+      background: `linear-gradient(160deg, ${shade(tint, 0.25)} 0%, ${shade(tint, 0.62)} 100%)`,
+    };
   });
 }
