@@ -20,9 +20,12 @@
 }
 
 .book-cover-placeholder {
+  position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: clamp(0.25rem, 3cqi, 0.6rem);
   width: 100%;
   height: 100%;
   padding: clamp(0.4rem, 6cqi, 1rem);
@@ -30,10 +33,20 @@
   text-align: center;
   overflow: hidden;
   min-height: 0;
+  background: linear-gradient(160deg, var(--cover-1) 0%, #5d381e 100%);
+}
+
+.book-cover-placeholder::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(255, 248, 238, 0.3);
+  border-radius: 4px;
+  pointer-events: none;
 }
 
 .placeholder-title {
-  font-size: clamp(0.7rem, 9cqi, 1.3rem);
+  font-size: clamp(0.7rem, 9cqi, 2rem);
   font-weight: 700;
   line-height: 1.35;
   display: -webkit-box;
@@ -43,6 +56,17 @@
   max-height: 100%;
   overflow-wrap: anywhere;
   text-align: center;
+}
+
+.placeholder-author {
+  font-size: clamp(0.6rem, 5.5cqi, 1.05rem);
+  font-weight: 600;
+  line-height: 1.4;
+  opacity: 0.9;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .cover-variant-1 .book-cover-placeholder {
