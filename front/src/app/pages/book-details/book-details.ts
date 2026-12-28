@@ -66,15 +66,6 @@ export class BookDetails {
   readonly confirmOpen = signal(false);
   readonly deletingId = signal(false);
 
-  readonly coverStyle = computed(() => {
-    const book = this.book();
-    if (!book) return {};
-    const color = book.themeColor ?? '#7a4b2a';
-    return {
-      background: `linear-gradient(135deg, ${color} 0%, ${color}dd 50%, transparent 100%)`,
-    };
-  });
-
   readonly progressButtonLabel = computed(() => {
     const book = this.book();
     const progress = this.progress();
