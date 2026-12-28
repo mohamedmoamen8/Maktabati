@@ -1,5 +1,11 @@
 .book-details-page {
-  padding: 3rem 0 4rem;
+  padding: 2rem 0.75rem 3rem;
+}
+
+@media (min-width: 768px) {
+  .book-details-page {
+    padding: 3rem 1rem 4rem;
+  }
 }
 
 .book-details-container {
@@ -16,22 +22,17 @@
 }
 
 .cover-section {
-  position: relative;
   display: flex;
-  justify-content: center;
+  width: 100%;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 6px 24px rgba(43, 33, 24, 0.12);
 }
 
-.cover-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: inherit;
-  filter: blur(40px);
-  opacity: 0.35;
-  z-index: -1;
+.cover-section app-book-cover {
+  display: block;
+  width: 100%;
+  min-width: 0;
 }
 
 .info-section {
